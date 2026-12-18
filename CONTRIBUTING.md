@@ -151,4 +151,5 @@ version bump. Merging it tags the release and publishes the release notes.
 
 - Demos get their model from `lang_poc.llm`, never construct one; builders take the model as an argument.
 - Tests use the scripted `FakeModel` (`tests/conftest.py`) and never need Ollama.
-- A new demo: a module in `src/lang_poc/demos/`, an entry in `DEMOS` (`cli.py`), a README row, a test.
+- A new demo: a module in `src/lang_poc/demos/`, an entry in `DEMOS` (`cli.py`), a README row, a test, and for the
+  playground a runner in `web.py` plus an entry in `static/index.html`.

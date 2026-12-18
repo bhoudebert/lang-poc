@@ -33,7 +33,7 @@ def parse_route(text: str) -> str:
     return END
 
 
-def build_graph(model: BaseChatModel):
+def build_graph(model: BaseChatModel, max_handoffs: int = MAX_HANDOFFS):
     math_agent = create_agent(
         model,
         [calculator],
@@ -44,7 +44,7 @@ def build_graph(model: BaseChatModel):
 
     def supervisor(state: MessagesState) -> Command[Literal["math", "writer", "__end__"]]:
         handoffs = sum(isinstance(m, AIMessage) and m.name in WORKERS for m in state["messages"])
-        if handoffs >= MAX_HANDOFFS:
+        if handoffs >= max_handoffs:
             return Command(goto=END)
         prompt = SystemMessage(
             f"You manage these workers:\n{roster}\n"

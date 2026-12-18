@@ -114,4 +114,4 @@ def test_supervisor_delegates_then_finishes():
 def test_cli_rejects_unknown_demo():
     with pytest.raises(SystemExit):
         main(["nope"])
-    assert set(DEMOS) == {"chains", "tools", "rag", "graph", "memory", "hitl", "supervisor"}
+    assert set(DEMOS) == {"ui", "chains", "tools", "rag", "graph", "memory", "hitl", "supervisor"}

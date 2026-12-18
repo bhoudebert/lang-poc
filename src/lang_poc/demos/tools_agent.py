@@ -52,10 +52,10 @@ def stock_level(product: str) -> str:
 TOOLS = [calculator, stock_level]
 
 
-def build_agent(model: BaseChatModel, checkpointer=None):
+def build_agent(model: BaseChatModel, checkpointer=None, tools=TOOLS):
     return create_agent(
         model,
-        TOOLS,
+        tools,
         system_prompt="You are a shop assistant. Look up stock with stock_level and do every arithmetic step with calculator; never compute in your head.",
         checkpointer=checkpointer,
     )

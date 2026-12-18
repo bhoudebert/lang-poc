@@ -10,7 +10,9 @@ remove it from the history.
 
 - The chat and embedding model endpoint: Ollama on `localhost:11434` by default, or whatever `LLM_BASE_URL` /
   `EMBED_BASE_URL` point to (a LiteLLM proxy, a hosted provider). Prompts and demo data are sent there.
-- No files are written and no port is opened. Memory (checkpointers, vector store) is in-process only.
+- `lang-poc ui` opens an HTTP server on `127.0.0.1:8765` (localhost only, no authentication): anything that can
+  reach it can run the demos and their tools. The CLI demos open no port. No files are written; memory
+  (checkpointers, vector store) is in-process only.
 - Model output is untrusted: the `calculator` tool parses a restricted arithmetic AST instead of calling `eval()`.
 
 ## Reporting a vulnerability

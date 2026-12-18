@@ -14,8 +14,21 @@ Needs [uv](https://docs.astral.sh/uv/) and a running [Ollama](https://ollama.com
 ```bash
 ollama pull qwen3:14b && ollama pull embeddinggemma
 uv sync
+uv run lang-poc ui            # open the playground in your browser: start here
+```
+
+The playground (`http://127.0.0.1:8765`) explains each demo in plain words, draws its flowchart and lights up
+each step as it runs, shows every model call and tool call as it happens, and lets you change the inputs (or apply
+one of the "ideas to try") to see what changes. Each page also gives the terminal command, the test and the file
+to edit.
+
+![The tools demo in the playground: the model called stock_level twice and the calculator once](docs/images/playground-tools.png)
+
+Without a browser:
+
+```bash
 uv run lang-poc --help        # list the demos
-uv run lang-poc tools         # run one
+uv run lang-poc tools         # run one in the terminal
 uv run pytest                 # offline tests, no model needed
 ```
 
@@ -61,6 +74,7 @@ Every demo gets its model from `src/lang_poc/llm.py`, configured by environment 
 | `LLM_BASE_URL` | provider default | e.g. a LiteLLM proxy |
 | `LLM_REASONING` | `false` | Ollama only: let thinking models think (much slower) |
 | `LLM_TEMPERATURE` | `0` | |
+| `LANG_POC_PORT` | `8765` | playground port; `LANG_POC_NO_BROWSER=1` skips opening a tab |
 | `EMBED_PROVIDER` / `EMBED_MODEL` / `EMBED_BASE_URL` | `ollama` / `embeddinggemma` / `LLM_BASE_URL` | for `rag` |
 
 Through a LiteLLM proxy (OpenAI-compatible), no code change:

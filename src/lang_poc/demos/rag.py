@@ -33,21 +33,23 @@ PROMPT = ChatPromptTemplate.from_messages(
 )
 
 
-def build_store(embedder: Embeddings) -> InMemoryVectorStore:
-    return InMemoryVectorStore.from_documents([Document(d) for d in DOCS], embedder)
+def build_store(embedder: Embeddings, docs: list[str] = DOCS) -> InMemoryVectorStore:
+    if not docs:
+        raise ValueError("Add at least one document to search.")
+    return InMemoryVectorStore.from_documents([Document(d) for d in docs], embedder)
+
+
+def format_docs(docs: list[Document]) -> str:
+    return "\n".join(f"- {d.page_content}" for d in docs)
 
 
 def build_chain(model: BaseChatModel, store: InMemoryVectorStore, k: int = 2):
     retriever = store.as_retriever(search_kwargs={"k": k})
-
-    def join(docs: list[Document]) -> str:
-        return "\n".join(f"- {d.page_content}" for d in docs)
-
     return (
-        {"context": retriever | join, "question": RunnablePassthrough()}
+        {"context": retriever | format_docs, "question": RunnablePassthrough()}
         | PROMPT
         | model
-        | (StrOutputParser())
+        | StrOutputParser()
     )
 
 

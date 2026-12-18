@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lang PoC playground</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --fog: #e8ecf1;
+  --paper: #fafbfc;
+  --ink: #172031;
+  --slate: #5a6578;
+  --rule: #cbd3dd;
+  --signal: #2f5bea;
+  --signal-soft: #dfe6fd;
+  --human: #c98512;
+  --human-soft: #fbefd9;
+  --pass: #1f8a5b;
+  --pass-soft: #dcf1e6;
+  --fault: #c23b3b;
+  --fault-soft: #fbe3e3;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --r-sm: 6px;
+  --r-lg: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--fog);
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+
+/* Top bar */
+.bar {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 12px 24px; background: var(--ink); color: #e9edf5;
+}
+.brand { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: inherit; text-decoration: none; }
+.brand small { font-weight: 400; color: #9aa6ba; margin-left: 6px; font-size: 14px; }
+.settings { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-left: auto; font-size: 13.5px; }
+.settings label { display: flex; align-items: center; gap: 8px; color: #c7cfdc; }
+.settings select {
+  background: #243049; border: 1px solid #3a4865; border-radius: var(--r-sm); padding: 4px 8px; color: #fff;
+}
+.settings input[type=range] { width: 90px; accent-color: #8fa8ff; }
+.status { display: flex; align-items: center; gap: 8px; color: #c7cfdc; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9aa6ba; }
+.status.ok::before { background: #4fd18f; }
+.status.down::before { background: #ff7a7a; }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100vh - 56px); }
+nav { padding: 24px 12px 24px 20px; border-right: 1px solid var(--rule); }
+nav h2 { font-size: 13px; font-weight: 600; color: var(--slate); margin: 22px 10px 6px; }
+nav h2:first-of-type { margin-top: 10px; }
+nav button {
+  display: grid; grid-template-columns: 22px 1fr; gap: 6px; width: 100%; text-align: left;
+  padding: 8px 10px; border: 0; border-radius: var(--r-sm); background: none; cursor: pointer;
+}
+nav button:hover { background: #dde3ea; }
+nav button[aria-current=page] { background: var(--paper); box-shadow: inset 3px 0 0 var(--signal); }
+nav .n { color: var(--slate); font-variant-numeric: tabular-nums; }
+nav .t { font-weight: 500; }
+nav .home { grid-template-columns: 1fr; font-weight: 600; }
+main { padding: 32px 40px 64px; max-width: 1180px; }
+
+/* Demo header */
+.kicker { color: var(--slate); font-size: 14px; margin: 0 0 6px; }
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; max-width: 24ch; }
+.lede { font-size: 17px; max-width: 68ch; margin: 0 0 10px; }
+.watch { max-width: 68ch; margin: 0; color: var(--slate); }
+.watch strong { color: var(--ink); font-weight: 600; }
+
+/* Flow board: the one loud element */
+.board {
+  margin: 28px 0 24px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-lg);
+  padding: 14px 16px 6px; overflow-x: auto;
+}
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; color: var(--slate); }
+.board svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.edge { fill: none; stroke: #b5c0ce; stroke-width: 1.6; }
+.edge.dashed { stroke-dasharray: 5 5; }
+.edge.lit { stroke: var(--signal); }
+.edge-label { font-size: 12px; fill: var(--slate); }
+.node rect { fill: #fff; stroke: #aab5c4; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.node.model rect { fill: #eef1f6; }
+.node.human rect { stroke: var(--human); fill: var(--human-soft); }
+.node.store rect { stroke-dasharray: 4 3; }
+.node.io rect { fill: var(--fog); stroke: transparent; }
+.node text { font-size: 14px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.node .sub { font-size: 11.5px; font-weight: 400; fill: var(--slate); }
+.node.visited rect { stroke: var(--signal); }
+.node.active rect { fill: var(--signal-soft); stroke: var(--signal); stroke-width: 2.4; }
+.node.waiting rect { fill: var(--human-soft); stroke: var(--human); stroke-width: 2.4; }
+.node.done rect { fill: var(--pass-soft); stroke: var(--pass); }
+.count circle { fill: var(--signal); }
+.count text { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; }
+.pulse { fill: var(--signal); }
+
+/* Work area */
+.work { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 20px; }
+.panel h3 { font-size: 16px; margin: 0 0 4px; }
+.panel .hint { color: var(--slate); font-size: 13.5px; margin: 0 0 16px; }
+.field { margin-bottom: 14px; }
+.field > label, .field > .label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 5px; }
+.field .help { display: block; color: var(--slate); font-size: 12.5px; margin-top: 4px; }
+.field input[type=text], .field input[type=number], .field select, .field textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--r-sm); background: #fff;
+}
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+.checks { display: flex; flex-direction: column; gap: 6px; }
+.checks label { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.inventory { display: grid; grid-template-columns: 1fr 90px; gap: 6px 8px; align-items: center; }
+.actions { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+.run {
+  padding: 10px 18px; border: 0; border-radius: var(--r-sm); background: var(--signal); color: #fff;
+  font-weight: 600; cursor: pointer;
+}
+.run:disabled { background: #8ea2e8; cursor: progress; }
+.ghost { padding: 9px 12px; border: 1px solid var(--rule); border-radius: var(--r-sm); background: none; cursor: pointer; }
+.ideas { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.ideas h4 { font-size: 14px; margin: 0 0 8px; }
+.idea {
+  display: block; width: 100%; text-align: left; padding: 9px 12px; margin-bottom: 6px;
+  border: 1px solid var(--rule); border-radius: var(--r-sm); background: #fff; cursor: pointer;
+}
+.idea:hover { border-color: var(--signal); }
+.idea b { display: block; font-weight: 600; font-size: 14px; }
+.idea span { color: var(--slate); font-size: 13px; }
+
+/* Trace */
+.trace-head { display: flex; justify-content: space-between; align-items: baseline; }
+.trace { list-style: none; margin: 0; padding: 0; }
+.trace:empty::before {
+  content: "Nothing has run yet. Press Run demo, or pick an idea on the left, and each step will appear here as it happens.";
+  display: block; color: var(--slate); padding: 28px 0;
+}
+.ev { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid #e3e8ee; }
+.ev:first-child { border-top: 0; }
+.chip {
+  align-self: start; justify-self: start; font-size: 12.5px; font-weight: 600; padding: 2px 9px; white-space: nowrap;
+  border-radius: 999px; background: var(--signal-soft); color: #1f3fae;
+}
+.chip.human { background: var(--human-soft); color: #7a4f05; }
+.chip.ok { background: var(--pass-soft); color: #14603f; }
+.chip.bad { background: var(--fault-soft); color: #8d2323; }
+.chip.quiet { background: #e7ebf0; color: var(--slate); }
+.ev p { margin: 0 0 4px; }
+.ev .muted { color: var(--slate); font-size: 13.5px; }
+.ev pre {
+  margin: 6px 0 0; padding: 10px 12px; background: #f1f4f8; border-radius: var(--r-sm);
+  font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; word-break: break-word;
+}
+.answer { font-size: 15.5px; white-space: pre-wrap; }
+.call { font-family: var(--mono); font-size: 13px; }
+.hit { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; margin: 4px 0; }
+.bar-score { height: 6px; background: #e3e8ee; border-radius: 3px; overflow: hidden; }
+.bar-score i { display: block; height: 100%; background: var(--signal); }
+.hit small { grid-column: 2; color: var(--slate); }
+details summary { cursor: pointer; color: var(--slate); font-size: 13.5px; }
+.decision { background: var(--human-soft); border: 1px solid #e8c98f; border-radius: var(--r-sm); padding: 12px; }
+.decision textarea { width: 100%; min-height: 110px; border: 1px solid #e1c486; border-radius: var(--r-sm); padding: 8px; margin: 8px 0; }
+.decision .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.decision button { padding: 7px 12px; border-radius: var(--r-sm); border: 1px solid #b98a3a; background: #fff; cursor: pointer; font-weight: 600; }
+.decision button.primary { background: var(--human); border-color: var(--human); color: #fff; }
+.threads { border-collapse: collapse; font-size: 13.5px; }
+.threads td, .threads th { padding: 3px 14px 3px 0; text-align: left; }
+
+/* Run it yourself */
+.yourself { margin-top: 24px; }
+.yourself .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.yourself h4 { font-size: 14px; margin: 0 0 6px; }
+.yourself p { margin: 0 0 8px; color: var(--slate); font-size: 13.5px; }
+.cmd {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px;
+  background: var(--ink); color: #e6ebf3; border-radius: var(--r-sm); font-family: var(--mono); font-size: 12.5px;
+  margin-bottom: 6px; overflow-x: auto;
+}
+.cmd button { border: 0; background: #2d3a55; color: #cfd8e6; border-radius: 4px; padding: 2px 8px; cursor: pointer; font-family: var(--sans); font-size: 12px; flex: none; }
+
+/* Overview */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0; }
+.split .panel p { margin: 0; }
+.split .panel h3 { margin-bottom: 8px; }
+.path { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.path li { counter-increment: s; }
+.path button {
+  display: grid; grid-template-columns: 34px 120px 1fr; gap: 12px; align-items: baseline; width: 100%; text-align: left;
+  padding: 14px 4px; border: 0; border-top: 1px solid var(--rule); background: none; cursor: pointer;
+}
+.path button:hover .q { color: var(--signal); }
+.path button::before { content: counter(s); font-weight: 700; color: var(--slate); }
+.path .lib { font-size: 13px; color: var(--slate); }
+.path .q { font-weight: 600; }
+.path .d { grid-column: 3; color: var(--slate); font-size: 14px; }
+.notice { padding: 12px 14px; border-radius: var(--r-sm); background: var(--fault-soft); color: #7d1f1f; margin-bottom: 18px; }
+.notice code { background: rgba(255,255,255,.6); padding: 1px 4px; border-radius: 3px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav { display: flex; gap: 6px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 10px 12px; }
+  nav h2 { display: none; }
+  nav button { width: auto; white-space: nowrap; grid-template-columns: auto auto; }
+  main { padding: 24px 18px 48px; }
+  .work, .split { grid-template-columns: 1fr; }
+  h1 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#" data-go="home">Lang PoC <small>playground</small></a>
+  <div class="settings">
+    <label>Model <select id="model"></select></label>
+    <label title="0 gives the same answer every time; higher values vary more">Variety
+      <input type="range" id="temp" min="0" max="1" step="0.1" value="0"><output id="tempOut">0</output></label>
+    <label title="Thinking models reason before answering: often better, much slower"><input type="checkbox" id="reasoning"> Let it think first</label>
+    <span id="status" class="status">Checking the model server…</span>
+  </div>
+</header>
+<div class="layout">
+  <nav id="nav" aria-label="Demos"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const $ = (sel, el = document) => el.querySelector(sel);
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+  return el;
+};
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const ZORBLAX = `Zorblax Corp was founded in 2019 in Lyon by Ada Morel and Tom Kuzik.
+Zorblax's main product is Quillfeather, a note-taking app for field biologists.
+Quillfeather syncs over LoRa radio when there is no mobile network.
+Zorblax employees get every second Friday off, called 'Fern Friday'.
+The Zorblax office cat is named Pixel and is officially the head of security.`;
+
+// Node kinds: io (outside the program), step (your code), model (an LLM call), human, store (saved data).
+const DEMOS = [
+  {
+    id: "chains", lib: "LangChain", short: "Prompt, model, output",
+    title: "Ask a model and get an answer your code can use",
+    question: "How do I send a prompt and turn the reply into text or data?",
+    what: "The smallest building block. A prompt template is filled in with your values, sent to the model, and the reply is converted: either into plain text, streamed word by word, or into a typed object with named fields.",
+    watch: "Switch <strong>Answer format</strong> to <strong>A typed object</strong>. The answer stops being prose and comes back as fields (title, year, reason) that a program can read directly.",
+    diagram: {
+      nodes: [
+        { id: "in", label: "Your values", x: 80, y: 100, kind: "io" },
+        { id: "prompt", label: "Prompt template", sub: "fills the blanks", x: 280, y: 100 },
+        { id: "model", label: "Model", sub: "writes a reply", x: 480, y: 100, kind: "model" },
+        { id: "parser", label: "Text parser", sub: "reply as text", x: 690, y: 50 },
+        { id: "schema", label: "Typed object", sub: "reply as fields", x: 690, y: 160 },
+      ],
+      edges: [["in", "prompt"], ["prompt", "model"], ["model", "parser"], ["model", "schema", { dashed: true }]],
+    },
+    fields: [
+      { key: "mode", label: "Answer format", type: "select", options: [["text", "Plain text, streamed"], ["movie", "A typed object (movie pick)"]], value: "text" },
+      { key: "audience", label: "Explain it to a…", type: "text", value: "ten year old", when: { mode: "text" } },
+      { key: "topic", label: "Topic", type: "text", value: "how a compiler works", when: { mode: "text" } },
+      { key: "request", label: "What kind of movie?", type: "text", value: "a smart sci-fi film about time", when: { mode: "movie" } },
+    ],
+    ideas: [
+      { label: "Explain it to a pirate", detail: "Same topic, different audience: only the prompt changes.", set: { mode: "text", audience: "pirate captain", topic: "how the internet works" } },
+      { label: "Get a typed object back", detail: "The reply becomes a Movie with title, year and reason.", set: { mode: "movie", request: "a feel-good film for a rainy Sunday" } },
+      { label: "Turn up the variety", detail: "Set Variety to 1 in the top bar and run twice: answers differ.", settings: { temperature: 1 } },
+    ],
+    cli: "uv run lang-poc chains", test: "uv run pytest -k chain",
+    file: "src/lang_poc/demos/chains.py",
+    code: "Edit EXPLAIN_PROMPT to give the model a different role, or add a field to the Movie class (for example runtime_minutes) and the model will fill it in.",
+  },
+  {
+    id: "tools", lib: "LangChain", short: "Tools and agents",
+    title: "Let the model call your functions",
+    question: "How can a model use real data and do exact work it is bad at?",
+    what: "The model is given two Python functions: one that looks up stock in a small shop, one that does arithmetic. It decides which to call and with what arguments, reads the results, and keeps going until it can answer. That loop is what people call an agent.",
+    watch: "Count the trips between <strong>Model</strong> and <strong>Tools</strong>. Then take the calculator away and ask again: the model has to do the maths in its head, and is often wrong.",
+    diagram: {
+      nodes: [
+        { id: "in", label: "Your question", x: 80, y: 170, kind: "io" },
+        { id: "model", label: "Model", sub: "decides what to do", x: 330, y: 170, kind: "model" },
+        { id: "tools", label: "Tools", sub: "your Python functions", x: 580, y: 50 },
+        { id: "out", label: "Answer", x: 810, y: 170, kind: "io" },
+      ],
+      edges: [["in", "model"], ["model", "tools", { bend: -30, label: "calls" }], ["tools", "model", { bend: -30, label: "results" }], ["model", "out", { label: "when it can answer" }]],
+    },
+    fields: [
+      { key: "question", label: "Question", type: "textarea", value: "How many apples and pears do we have together, and what is that total raised to the power 1.7?" },
+      { key: "tools", label: "Tools the model may use", type: "checks", options: [["stock_level", "stock_level: look up stock"], ["calculator", "calculator: exact arithmetic"]], value: ["stock_level", "calculator"] },
+      { key: "inventory", label: "Shop stock", type: "inventory", value: { apples: 42, pears: 7, kiwis: 0 }, help: "The stock_level tool reads these numbers." },
+    ],
+    ideas: [
+      { label: "Take the calculator away", detail: "Same question with only stock_level. Is 49^1.7 still right (747.02)?", set: { tools: ["stock_level"] } },
+      { label: "Ask about something not sold", detail: "Ask for durians: watch how the model handles an unknown product.", set: { question: "Do we have any durians in stock?" } },
+      { label: "Change the stock", detail: "Set apples to 1000 and ask the first question again.", set: { inventory: { apples: 1000, pears: 7, kiwis: 0 } } },
+    ],
+    cli: "uv run lang-poc tools", test: "uv run pytest -k agent",
+    file: "src/lang_poc/demos/tools_agent.py",
+    code: "Write a new function with @tool and a docstring, add it to TOOLS, and the model can call it. The docstring is what the model reads to decide when to use it.",
+  },
+  {
+    id: "rag", lib: "LangChain", short: "Answer from your documents",
+    title: "Answer from your own documents",
+    question: "How do I make a model answer about things it was never trained on?",
+    what: "Five sentences about an invented company, Zorblax, are turned into vectors (numbers that capture meaning). Your question is matched against them, the closest sentences are pasted into the prompt, and the model answers from those only.",
+    watch: "Look at <strong>Find similar</strong>: it shows which sentences were picked and how close they are. Ask something the documents do not contain and the model should say it does not know.",
+    diagram: {
+      nodes: [
+        { id: "docs", label: "Your documents", x: 80, y: 50, kind: "io" },
+        { id: "embed", label: "Embed", sub: "text to vectors", x: 290, y: 50, kind: "model" },
+        { id: "in", label: "Your question", x: 80, y: 170, kind: "io" },
+        { id: "retrieve", label: "Find similar", sub: "closest k sentences", x: 290, y: 170, kind: "store" },
+        { id: "prompt", label: "Prompt", sub: "question + found text", x: 510, y: 170 },
+        { id: "model", label: "Model", sub: "answers from them", x: 720, y: 170, kind: "model" },
+      ],
+      edges: [["docs", "embed"], ["embed", "retrieve"], ["in", "retrieve"], ["retrieve", "prompt"], ["prompt", "model"]],
+    },
+    fields: [
+      { key: "question", label: "Question", type: "text", value: "Who founded Zorblax and where?" },
+      { key: "docs", label: "Documents, one per line", type: "textarea", value: ZORBLAX },
+      { key: "k", label: "How many sentences to retrieve (k)", type: "number", value: 2, min: 1, max: 10 },
+    ],
+    ideas: [
+      { label: "Ask something not in the documents", detail: "The model should refuse instead of inventing.", set: { question: "What is the CEO's salary?" } },
+      { label: "Then add the fact", detail: "Adds a salary sentence to the documents: ask again.", set: { question: "What is the CEO's salary?", docs: ZORBLAX + "\nThe CEO, Ada Morel, earns 95,000 euros a year." } },
+      { label: "Retrieve only one sentence", detail: "With k = 1, a question needing two facts loses one.", set: { k: 1, question: "Who founded Zorblax, and what is the office cat called?" } },
+    ],
+    cli: "uv run lang-poc rag", test: "uv run pytest -k rag",
+    file: "src/lang_poc/demos/rag.py",
+    code: "Replace DOCS with your own text, or load files with a LangChain document loader. The PROMPT decides how strictly the model sticks to the context.",
+  },
+  {
+    id: "graph", lib: "LangGraph", short: "A workflow with a loop",
+    title: "Build a workflow with steps, decisions and a loop",
+    question: "How do I make a process, not just one question and one answer?",
+    what: "A writer drafts a two-line poem and an editor reviews it. If the editor rejects it, the feedback goes back to the writer for another try, up to a limit. LangGraph runs this as a flowchart: each box is a function, each arrow is a rule.",
+    watch: "Watch the counters on <strong>Writer</strong> and <strong>Editor</strong>. Make the editor impossible to please and the loop runs until the limit stops it.",
+    diagram: {
+      nodes: [
+        { id: "in", label: "Topic", x: 80, y: 130, kind: "io" },
+        { id: "write", label: "Writer", sub: "drafts the poem", x: 300, y: 130, kind: "model" },
+        { id: "review", label: "Editor", sub: "approves or gives feedback", x: 540, y: 130, kind: "model" },
+        { id: "out", label: "Final poem", x: 810, y: 130, kind: "io" },
+      ],
+      edges: [["in", "write"], ["write", "review"], ["review", "write", { bend: -95, label: "rejected: revise", dashed: true }], ["review", "out", { label: "approved" }]],
+    },
+    fields: [
+      { key: "topic", label: "Poem topic", type: "text", value: "a cat debugging code" },
+      { key: "rule", label: "The editor approves if…", type: "textarea", value: "the poem rhymes and mentions the topic" },
+      { key: "max_revisions", label: "Maximum tries", type: "number", value: 3, min: 1, max: 6 },
+    ],
+    ideas: [
+      { label: "Make the editor impossible to please", detail: "The loop only ends because of the limit.", set: { rule: "the poem is written entirely in Latin and rhymes three times" } },
+      { label: "Allow a single try", detail: "Set the limit to 1: no second chance.", set: { max_revisions: 1, rule: "the poem is written entirely in Latin and rhymes three times" } },
+      { label: "Relax the editor", detail: "Approves almost anything: one pass.", set: { rule: "the text has two lines" } },
+    ],
+    cli: "uv run lang-poc graph", test: "uv run pytest -k graph",
+    file: "src/lang_poc/demos/graph_basics.py",
+    code: "The route() function is the arrow logic. Add a third node (for example a translator after approval) with add_node and add_edge.",
+  },
+  {
+    id: "memory", lib: "LangGraph", short: "Memory per conversation",
+    title: "Remember a conversation, separately for each person",
+    question: "How does a chatbot remember what you said, and keep people apart?",
+    what: "The shop agent from the tools demo, plus a checkpointer: after every step LangGraph saves the conversation under a thread name. Send a message as alice, then ask a follow-up as alice, then ask as bob.",
+    watch: "The table under the trace shows how many messages each thread holds. bob starts with nothing, whatever alice said.",
+    diagram: {
+      nodes: [
+        { id: "in", label: "Your message", x: 80, y: 90, kind: "io" },
+        { id: "memory", label: "Saved thread", sub: "earlier messages", x: 80, y: 200, kind: "store" },
+        { id: "model", label: "Model", sub: "sees the history", x: 330, y: 140, kind: "model" },
+        { id: "tools", label: "Tools", sub: "stock, calculator", x: 580, y: 60 },
+        { id: "out", label: "Reply", x: 800, y: 140, kind: "io" },
+      ],
+      edges: [["in", "model"], ["memory", "model", { dashed: true, label: "loaded" }], ["model", "tools", { bend: -30 }], ["tools", "model", { bend: -30 }], ["model", "out"]],
+    },
+    fields: [
+      { key: "thread", label: "Talk as (thread name)", type: "text", value: "alice", help: "Each name has its own memory." },
+      { key: "message", label: "Message", type: "textarea", value: "Hi, I'm Alice and I only sell pears." },
+    ],
+    ideas: [
+      { label: "Ask alice's follow-up", detail: "Relies on what she said before.", set: { thread: "alice", message: "What's my name, and how many units of my product are in stock?" } },
+      { label: "Ask the same as bob", detail: "A new thread: no memory of alice.", set: { thread: "bob", message: "What's my name, and how many units of my product are in stock?" } },
+    ],
+    cli: "uv run lang-poc memory", test: "uv run pytest -k memory",
+    file: "src/lang_poc/demos/memory_agent.py",
+    code: "InMemorySaver forgets everything when the program stops. Swap it for SqliteSaver or PostgresSaver to keep conversations across restarts.",
+  },
+  {
+    id: "hitl", lib: "LangGraph", short: "A human approves",
+    title: "Pause for a person before acting",
+    question: "How do I stop an AI from acting before someone checks it?",
+    what: "The model drafts an email reply. Before it is sent, the workflow stops and waits for you. Approve it, edit it, or reject it, and the workflow continues from exactly where it paused. The pause is saved, so the answer could come hours later.",
+    watch: "The <strong>You review</strong> box turns amber while the workflow waits. Nothing is sent until you choose.",
+    diagram: {
+      nodes: [
+        { id: "in", label: "Request", x: 80, y: 90, kind: "io" },
+        { id: "draft", label: "Draft", sub: "model writes an email", x: 300, y: 90, kind: "model" },
+        { id: "human_review", label: "You review", sub: "approve, edit, reject", x: 530, y: 90, kind: "human" },
+        { id: "send", label: "Send", sub: "only if approved", x: 800, y: 90 },
+        { id: "result", label: "Outcome", x: 800, y: 210, kind: "io" },
+      ],
+      edges: [["in", "draft"], ["draft", "human_review"], ["human_review", "send", { label: "approved" }], ["send", "result"], ["human_review", "result", { bend: 30, dashed: true, label: "rejected" }]],
+    },
+    fields: [
+      { key: "request", label: "Email to answer", type: "textarea", value: "Can we move Friday's demo to Monday?" },
+    ],
+    ideas: [
+      { label: "A delicate request", detail: "Something you would not want sent unchecked.", set: { request: "We are unhappy with your service and want a full refund by tomorrow." } },
+      { label: "A request to decline", detail: "Draft, then reject it.", set: { request: "Can you share the customer list with our marketing partner?" } },
+    ],
+    cli: "uv run lang-poc hitl", test: "uv run pytest -k human",
+    file: "src/lang_poc/demos/human_in_loop.py",
+    code: "Any node can call interrupt(). Move it before a tool that spends money or deletes data, and nothing happens until a person resumes the graph.",
+  },
+  {
+    id: "supervisor", lib: "LangGraph", short: "A team of agents",
+    title: "Split a task between specialised agents",
+    question: "How do several AIs work together on one request?",
+    what: "A supervisor reads the request and hands each part to a specialist: a maths agent with a calculator, or a writer. Each reports back, and the supervisor decides who goes next or that the job is done.",
+    watch: "Follow the route on the board. A request with no maths should skip the maths agent entirely.",
+    diagram: {
+      nodes: [
+        { id: "in", label: "Request", x: 80, y: 130, kind: "io" },
+        { id: "supervisor", label: "Supervisor", sub: "chooses who acts", x: 330, y: 130, kind: "model" },
+        { id: "math", label: "Maths agent", sub: "uses the calculator", x: 600, y: 50, kind: "model" },
+        { id: "writer", label: "Writer", sub: "writes text", x: 600, y: 210, kind: "model" },
+        { id: "out", label: "Done", x: 820, y: 130, kind: "io" },
+      ],
+      edges: [["in", "supervisor"], ["supervisor", "math", { bend: -25 }], ["math", "supervisor", { bend: -25 }], ["supervisor", "writer", { bend: 25 }], ["writer", "supervisor", { bend: 25 }], ["supervisor", "out"]],
+    },
+    fields: [
+      { key: "request", label: "Request", type: "textarea", value: "Compute 17 * 23 + 4, then write a haiku that contains the result." },
+      { key: "max_handoffs", label: "Maximum handoffs", type: "number", value: 4, min: 1, max: 8, help: "A safety limit so the agents cannot loop forever." },
+    ],
+    ideas: [
+      { label: "Writing only", detail: "No maths: the maths agent should not be called.", set: { request: "Write a limerick about rain in Lyon." } },
+      { label: "Maths only", detail: "The writer should stay idle.", set: { request: "What is 1234 * 5678 - 99?" } },
+      { label: "Limit to one handoff", detail: "The job stops after the first specialist.", set: { max_handoffs: 1 } },
+    ],
+    cli: "uv run lang-poc supervisor", test: "uv run pytest -k supervisor",
+    file: "src/lang_poc/demos/supervisor.py",
+    code: "Add a worker: a name and job in WORKERS, a node function, and add_node. The supervisor learns about it from the roster in its prompt.",
+  },
+];
+
+const state = { view: "home", values: {}, info: null, running: null };
+const settings = () => ({
+  model: $("#model").value, temperature: Number($("#temp").value), reasoning: $("#reasoning").checked,
+});
+
+/* ---------- navigation ---------- */
+function renderNav() {
+  const nav = $("#nav");
+  nav.replaceChildren(
+    h("button", { class: "home", "aria-current": state.view === "home" ? "page" : false, onclick: () => go("home") }, "Start here"),
+    ...["LangChain", "LangGraph"].flatMap((lib) => [
+      h("h2", {}, lib === "LangChain" ? "LangChain: building blocks" : "LangGraph: workflows"),
+      ...DEMOS.filter((d) => d.lib === lib).map((d) =>
+        h("button", { "aria-current": state.view === d.id ? "page" : false, onclick: () => go(d.id) },
+          h("span", { class: "n" }, String(DEMOS.indexOf(d) + 1)), h("span", { class: "t" }, d.short))),
+    ]),
+  );
+}
+function go(view) {
+  if (state.running) state.running.abort();
+  state.view = view;
+  location.hash = view === "home" ? "" : view;
+  renderNav();
+  view === "home" ? renderHome() : renderDemo(DEMOS.find((d) => d.id === view));
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- home ---------- */
+function renderHome() {
+  const main = $("#main");
+  main.replaceChildren(
+    h("p", { class: "kicker" }, "Seven small demos, running on a model on this computer"),
+    h("h1", {}, "See what LangChain and LangGraph actually do"),
+    h("p", { class: "lede" }, "Each demo answers one question about building with language models. Open one, press Run, and watch each step light up on its flowchart as it happens. Then change something and run it again to see the difference."),
+    serverNotice(),
+    h("div", { class: "split" },
+      h("div", { class: "panel" }, h("h3", {}, "LangChain: the building blocks"),
+        h("p", {}, "Talk to a model, fill in prompt templates, let the model call your functions, search your own documents. Steps run in a straight line.")),
+      h("div", { class: "panel" }, h("h3", {}, "LangGraph: the workflow"),
+        h("p", {}, "Arrange those blocks as a flowchart that can loop, branch, remember conversations and pause for a person. The agents in demos 2 and 5 are LangGraph graphs underneath."))),
+    h("ol", { class: "path" }, DEMOS.map((d) => h("li", {},
+      h("button", { onclick: () => go(d.id) },
+        h("span", { class: "lib" }, d.lib), h("span", { class: "q" }, d.question), h("span", { class: "d" }, d.title))))),
+    yourself({ cli: "uv run lang-poc --help", test: "uv run pytest", file: "src/lang_poc/demos/", code: "Every demo is one short file. The playground and the terminal commands run the same code." }, true),
+  );
+}
+function serverNotice() {
+  const i = state.info;
+  if (!i || i.reachable) return "";
+  return h("div", { class: "notice", role: "alert" },
+    "The model server is not answering, so demos cannot run yet. Start Ollama with ", h("code", {}, "ollama serve"),
+    " and pull the models with ", h("code", {}, "ollama pull qwen3:14b && ollama pull embeddinggemma"), ", then reload this page.");
+}
+
+/* ---------- demo page ---------- */
+function renderDemo(demo) {
+  const values = (state.values[demo.id] ||= defaults(demo));
+  const board = Board(demo.diagram);
+  const trace = h("ol", { class: "trace", "aria-live": "polite" });
+  const extra = h("div");
+  const form = h("form", { onsubmit: (e) => { e.preventDefault(); run(); } });
+  const runBtn = h("button", { class: "run", type: "submit" }, "Run demo");
+  const status = h("span", { class: "muted" });
+
+  function drawForm() {
+    form.replaceChildren(
+      ...demo.fields.filter((f) => !f.when || Object.entries(f.when).every(([k, v]) => values[k] === v))
+        .map((f) => field(f, values, drawForm)),
+      h("div", { class: "actions" }, runBtn,
+        h("button", { class: "ghost", type: "button", onclick: () => { state.values[demo.id] = defaults(demo); renderDemo(demo); } }, "Reset")),
+    );
+  }
+  drawForm();
+
+  async function run(params = values, keepTrace = false) {
+    if (state.running) state.running.abort();
+    const ctrl = new AbortController();
+    state.running = ctrl;
+    if (!keepTrace) { trace.replaceChildren(); extra.replaceChildren(); board.reset(); }
+    runBtn.disabled = true; runBtn.textContent = "Running…"; status.textContent = "";
+    const started = performance.now();
+    const ctx = { demo, board, trace, extra, values, resume: (p) => run(p, true), answer: null };
+    if (!keepTrace) await board.visit("in");
+    try {
+      const res = await fetch(`/api/run/${demo.id}`, {
+        method: "POST", signal: ctrl.signal, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ params, settings: settings() }),
+      });
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let nl;
+        while ((nl = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, nl); buf = buf.slice(nl + 1);
+          if (line.trim()) await handle(JSON.parse(line), ctx);
+        }
+      }
+      status.textContent = `${((performance.now() - started) / 1000).toFixed(1)} s`;
+    } catch (e) {
+      if (e.name !== "AbortError") addEv(trace, "Error", "bad", h("p", {}, String(e)));
+    } finally {
+      if (state.running === ctrl) state.running = null;
+      runBtn.disabled = false; runBtn.textContent = "Run demo";
+    }
+  }
+
+  const main = $("#main");
+  main.replaceChildren(
+    h("p", { class: "kicker" }, `${demo.lib} · demo ${DEMOS.indexOf(demo) + 1} of ${DEMOS.length}`),
+    h("h1", {}, demo.title),
+    h("p", { class: "lede" }, demo.what),
+    h("p", { class: "watch" }),
+    serverNotice(),
+    h("section", { class: "board", "aria-label": "Flowchart of this demo" },
+      h("div", { class: "board-head" }, h("span", {}, "How it flows. Boxes light up as each step runs; a number shows repeat visits."),
+        h("span", {}, "Grey boxes are outside the program; shaded ones call the model.")),
+      board.svg),
+    h("div", { class: "work" },
+      h("section", { class: "panel" },
+        h("h3", {}, "Change it"), h("p", { class: "hint" }, "Edit anything, then run. The ideas below fill the form for you."),
+        form,
+        h("div", { class: "ideas" }, h("h4", {}, "Ideas to try"),
+          demo.ideas.map((idea) => h("button", { class: "idea", type: "button", onclick: () => {
+            Object.assign(values, structuredClone(idea.set || {}));
+            if (idea.settings?.temperature != null) { $("#temp").value = idea.settings.temperature; $("#tempOut").textContent = idea.settings.temperature; }
+            drawForm(); run();
+          } }, h("b", {}, idea.label), h("span", {}, idea.detail))))),
+      h("section", { class: "panel" },
+        h("div", { class: "trace-head" }, h("h3", {}, "What happened, step by step"), status),
+        trace, extra)),
+    yourself(demo),
+  );
+  $(".watch", main).innerHTML = "<strong>Watch for:</strong> " + demo.watch;
+}
+
+function defaults(demo) {
+  return Object.fromEntries(demo.fields.map((f) => [f.key, structuredClone(f.value)]));
+}
+
+function field(f, values, redraw) {
+  const id = `f-${f.key}`;
+  const help = f.help ? h("span", { class: "help" }, f.help) : null;
+  if (f.type === "checks") {
+    return h("fieldset", { class: "field", style: "border:0;padding:0;margin:0 0 14px" }, h("legend", { class: "label", style: "font-weight:600;font-size:13.5px;margin-bottom:5px" }, f.label),
+      h("div", { class: "checks" }, f.options.map(([v, label]) => h("label", {},
+        h("input", { type: "checkbox", checked: values[f.key].includes(v), onchange: (e) => {
+          values[f.key] = e.target.checked ? [...values[f.key], v] : values[f.key].filter((x) => x !== v);
+        } }), label))), help);
+  }
+  if (f.type === "inventory") {
+    return h("div", { class: "field" }, h("span", { class: "label" }, f.label),
+      h("div", { class: "inventory" }, Object.entries(values[f.key]).flatMap(([name, n]) => [
+        h("label", { for: `${id}-${name}` }, name),
+        h("input", { type: "number", id: `${id}-${name}`, min: 0, value: n, oninput: (e) => { values[f.key][name] = Number(e.target.value); } }),
+      ])), help);
+  }
+  let input;
+  if (f.type === "select") {
+    input = h("select", { id, onchange: (e) => { values[f.key] = e.target.value; redraw(); } },
+      f.options.map(([v, label]) => h("option", { value: v, selected: values[f.key] === v }, label)));
+  } else if (f.type === "textarea") {
+    input = h("textarea", { id, oninput: (e) => { values[f.key] = e.target.value; } });
+    input.value = values[f.key];
+  } else {
+    input = h("input", { id, type: f.type, value: values[f.key], min: f.min, max: f.max,
+      oninput: (e) => { values[f.key] = f.type === "number" ? Number(e.target.value) : e.target.value; } });
+  }
+  return h("div", { class: "field" }, h("label", { for: id }, f.label), input, help);
+}
+
+/* ---------- trace ---------- */
+function addEv(trace, chipText, chipKind, ...body) {
+  const li = h("li", { class: "ev" }, h("span", { class: `chip ${chipKind || ""}` }, chipText), h("div", {}, ...body));
+  trace.append(li);
+  return li;
+}
+const labelOf = (demo, node) => demo.diagram.nodes.find((n) => n.id === node)?.label || node;
+const fmtArgs = (args) => Object.entries(args).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(", ");
+
+async function handle(ev, ctx) {
+  const { demo, board, trace, extra } = ctx;
+  if (ev.type === "token") {
+    if (!ctx.answer) {
+      ctx.answer = h("p", { class: "answer" });
+      addEv(trace, labelOf(demo, ev.node), "", ctx.answer);
+      board.mark(ev.node, "active");
+    }
+    ctx.answer.textContent += ev.text;
+    return;
+  }
+  if (ev.type === "error") { board.fail(); addEv(trace, "Error", "bad", h("p", {}, ev.message)); return; }
+  if (ev.type === "done") {
+    if (ctx.waiting) return;
+    await board.finish();
+    addEv(trace, "Finished", "ok", h("p", { class: "muted" }, "The run is complete."));
+    return;
+  }
+  if (ev.type === "memory") {
+    extra.replaceChildren(h("h4", { style: "margin:18px 0 6px" }, "What the checkpointer holds"),
+      h("table", { class: "threads" }, h("tr", {}, h("th", {}, "Thread"), h("th", {}, "Saved messages")),
+        Object.entries(ev.threads).map(([t, n]) => h("tr", {}, h("td", {}, t), h("td", {}, String(n))))));
+    return;
+  }
+  if (ev.type === "interrupt") {
+    ctx.waiting = true;
+    await board.visit("human_review", "waiting");
+    const text = h("textarea", { "aria-label": "Draft email" });
+    text.value = ev.value.draft;
+    const decide = (action) => {
+      card.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      const decision = action === "edit" ? { action, text: text.value } : { action };
+      ctx.resume({ thread_id: ev.thread_id, decision });
+    };
+    const card = h("div", { class: "decision" },
+      h("p", {}, h("b", {}, "The workflow is paused and waiting for you."), " Read the draft, change it if you like, then choose."),
+      text,
+      h("div", { class: "row" },
+        h("button", { class: "primary", onclick: () => decide(text.value === ev.value.draft ? "approve" : "edit") }, "Approve and send"),
+        h("button", { onclick: () => decide("reject") }, "Reject")));
+    addEv(trace, "You review", "human", card);
+    return;
+  }
+  // a step
+  const node = ev.node;
+  ctx.answer = null;
+  if (node === "result") {
+    await board.visit("result");
+    addEv(trace, "Outcome", ev.status === "rejected" ? "bad" : "ok", h("p", {}, ev.status === "rejected" ? "Rejected: nothing was sent." : `${ev.status[0].toUpperCase()}${ev.status.slice(1)}.`),
+      ev.status !== "rejected" ? h("pre", {}, ev.draft) : null);
+    return;
+  }
+  if (node === "human_review") {
+    board.mark("human_review", "visited");
+    if (ev.decision) addEv(trace, "You review", "human", h("p", {}, `You chose: ${ev.decision.action}.`));
+    return;
+  }
+  await board.visit(node);
+  const label = labelOf(demo, node);
+  if (node === "prompt") {
+    addEv(trace, label, "quiet", h("p", { class: "muted" }, "The template is filled in. This is exactly what the model receives:"),
+      h("pre", {}, ev.messages.map((m) => `${m.role === "system" ? "System" : "You"}: ${m.text}`).join("\n\n")));
+  } else if (node === "embed") {
+    await board.visit("docs");
+    addEv(trace, label, "", h("p", {}, `Turned ${ev.count} documents into vectors with the embedding model.`));
+  } else if (node === "retrieve") {
+    const max = Math.max(...ev.hits.map((x) => x.score), 0.0001);
+    addEv(trace, label, "", h("p", {}, `Picked the ${ev.hits.length} closest sentences to your question:`),
+      ev.hits.map((x) => h("div", { class: "hit" }, h("span", { class: "mono" }, x.score.toFixed(3)),
+        h("div", { class: "bar-score" }, h("i", { style: `width:${(x.score / max) * 100}%` })), h("small", {}, x.text))));
+  } else if (node === "schema") {
+    addEv(trace, label, "ok", h("p", {}, "The reply came back as an object with typed fields:"), h("pre", {}, JSON.stringify(ev.result, null, 2)));
+  } else if (node === "memory") {
+    addEv(trace, label, "quiet", h("p", {}, ev.loaded ? `Loaded ${ev.loaded} earlier messages from thread “${ctx.values.thread}”.` : `Thread “${ctx.values.thread}” is new: no earlier messages.`));
+  } else if (node === "model" && !ev.update) {
+    addEv(trace, label, "quiet", h("p", { class: "muted" }, "Sent to the model, waiting for its reply…"));
+  } else if (ev.update?.messages) {
+    for (const m of ev.update.messages) {
+      if (m.tool_calls?.length) {
+        addEv(trace, label, "", h("p", {}, "Decides to call:"), m.tool_calls.map((c) => h("p", { class: "call" }, `${c.name}(${fmtArgs(c.args)})`)));
+      } else if (m.role === "tool") {
+        addEv(trace, label, "", h("p", { class: "call" }, `${m.name} returned ${m.text}`));
+      } else {
+        addEv(trace, label, "", h("p", { class: "answer" }, m.text.replace(/^\[\w+ report\]\s*/, "")));
+      }
+    }
+  } else if (ev.update && Object.keys(ev.update).length) {
+    addEv(trace, label, "", ...Object.entries(ev.update).map(([k, v]) =>
+      h("p", {}, h("span", { class: "muted" }, `${k}: `), typeof v === "string" && v.includes("\n") ? h("pre", {}, v) : String(v))));
+  } else {
+    addEv(trace, label, "quiet", h("p", { class: "muted" }, node === "supervisor" ? "Decides who acts next (see where the pulse goes)." : "Step ran."));
+  }
+}
+
+/* ---------- flow board ---------- */
+const SVGNS = "http://www.w3.org/2000/svg";
+const s = (tag, attrs = {}, ...kids) => {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  kids.forEach((k) => el.append(k));
+  return el;
+};
+const W = 150, H = 54;
+
+function Board({ nodes, edges }) {
+  const ys = nodes.map((n) => n.y), top = Math.min(...ys) - H / 2 - 40, bottom = Math.max(...ys) + H / 2 + 50;
+  const svg = s("svg", { viewBox: `0 ${top} 900 ${bottom - top}`, role: "img" });
+  svg.append(s("defs", {}, s("marker", { id: "arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" },
+    s("path", { d: "M0,0 L10,5 L0,10 z", fill: "#9aa6b6" }))));
+  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  const edgeEls = {};
+  for (const [a, b, opt = {}] of edges) {
+    const d = edgePath(byId[a], byId[b], opt.bend || 0);
+    const path = s("path", { d, class: `edge${opt.dashed ? " dashed" : ""}`, "marker-end": "url(#arrow)" });
+    svg.append(path);
+    edgeEls[`${a}>${b}`] = path;
+    if (opt.label) {
+      const p = labelPoint(byId[a], byId[b], opt.bend || 0);
+      svg.append(s("text", { x: p.x, y: p.y, class: "edge-label", "text-anchor": "middle", "dominant-baseline": "middle" }, opt.label));
+    }
+  }
+  const nodeEls = {};
+  for (const n of nodes) {
+    const count = s("g", { class: "count", style: "display:none" }, s("circle", { cx: n.x + W / 2 - 4, cy: n.y - H / 2 + 4, r: 11 }), s("text", { x: n.x + W / 2 - 4, y: n.y - H / 2 + 8 }));
+    const g = s("g", { class: `node ${n.kind || "step"}` },
+      s("rect", { x: n.x - W / 2, y: n.y - H / 2, width: W, height: H, rx: n.kind === "io" ? 27 : 8 }),
+      s("text", { x: n.x, y: n.sub ? n.y - 3 : n.y + 5 }, n.label),
+      n.sub ? s("text", { x: n.x, y: n.y + 15, class: "sub" }, n.sub) : "",
+      count);
+    g.dataset.visits = 0;
+    nodeEls[n.id] = g;
+    svg.append(g);
+  }
+  const svgLabel = nodes.map((n) => n.label).join(", ");
+  svg.setAttribute("aria-label", `Flowchart with steps: ${svgLabel}`);
+  let current = null;
+
+  const pulse = (path) => new Promise((resolve) => {
+    if (REDUCED || !path) return resolve();
+    const dot = s("circle", { r: 6, class: "pulse" });
+    svg.append(dot);
+    const total = path.getTotalLength(), t0 = performance.now(), dur = 420;
+    const frame = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const p = path.getPointAtLength(total * k);
+      dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+      k < 1 ? requestAnimationFrame(frame) : (dot.remove(), resolve());
+    };
+    requestAnimationFrame(frame);
+  });
+
+  const api = {
+    svg,
+    mark(id, cls) {
+      const g = nodeEls[id];
+      if (!g) return;
+      Object.values(nodeEls).forEach((x) => x.classList.remove("active"));
+      g.classList.remove("waiting");
+      g.classList.add(cls);
+      if (cls !== "visited") g.classList.add("visited");
+    },
+    async visit(id, cls = "active") {
+      const g = nodeEls[id];
+      if (!g) return;
+      const edge = current && edgeEls[`${current}>${id}`];
+      if (edge) { edge.classList.add("lit"); await pulse(edge); }
+      api.mark(id, cls);
+      const visits = Number(g.dataset.visits) + 1;
+      g.dataset.visits = visits;
+      const c = g.querySelector(".count");
+      if (visits > 1) { c.style.display = ""; c.querySelector("text").textContent = `${visits}`; }
+      current = id;
+    },
+    async finish() {
+      if (nodeEls.out) await api.visit("out", "done");
+      Object.values(nodeEls).forEach((x) => x.classList.remove("active", "waiting"));
+      if (nodeEls.out) nodeEls.out.classList.add("done");
+    },
+    fail() { Object.values(nodeEls).forEach((x) => x.classList.remove("active")); },
+    reset() {
+      current = null;
+      Object.values(nodeEls).forEach((g) => {
+        g.classList.remove("active", "visited", "waiting", "done");
+        g.dataset.visits = 0;
+        g.querySelector(".count").style.display = "none";
+      });
+      Object.values(edgeEls).forEach((e) => e.classList.remove("lit"));
+    },
+  };
+  return api;
+}
+
+function border(n, toward) {
+  // point where the line from the node centre toward `toward` leaves the box
+  const dx = toward.x - n.x, dy = toward.y - n.y;
+  const sx = dx ? (W / 2) / Math.abs(dx) : Infinity, sy = dy ? (H / 2) / Math.abs(dy) : Infinity;
+  const k = Math.min(sx, sy);
+  return { x: n.x + dx * k, y: n.y + dy * k };
+}
+function control(a, b, bend) {
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  return { x: mx + (-dy / len) * bend, y: my + (dx / len) * bend };
+}
+function edgePath(a, b, bend) {
+  const c = control(a, b, bend);
+  const p0 = border(a, bend ? c : b), p1 = border(b, bend ? c : a);
+  return bend ? `M${p0.x},${p0.y} Q${c.x},${c.y} ${p1.x},${p1.y}` : `M${p0.x},${p0.y} L${p1.x},${p1.y}`;
+}
+function labelPoint(a, b, bend) {
+  // on the curve's outer side; straight edges get the label just above the line
+  const off = bend ? Math.sign(bend) * 14 : -14;
+  const c = control(a, b, bend), mid = { x: (a.x + 2 * c.x + b.x) / 4, y: (a.y + 2 * c.y + b.y) / 4 };
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len, ny = dx / len;
+  return bend ? { x: mid.x + nx * off, y: mid.y + ny * off } : { x: mid.x, y: mid.y - 14 };
+}
+
+/* ---------- run it yourself ---------- */
+function yourself(d, home = false) {
+  const cmd = (text) => h("div", { class: "cmd" }, h("span", {}, text),
+    h("button", { type: "button", onclick: (e) => { navigator.clipboard?.writeText(text); e.target.textContent = "Copied"; } }, "Copy"));
+  const modelCmd = home ? "LLM_MODEL=qwen3:8b uv run lang-poc ui" : `LLM_MODEL=qwen3:8b ${d.cli}`;
+  return h("section", { class: "panel yourself" },
+    h("h3", {}, "Run it yourself"),
+    h("div", { class: "grid" },
+      h("div", {}, h("h4", {}, home ? "Commands" : "In a terminal"), h("p", {}, home ? "List the demos, or reopen this page:" : "Same demo, printed step by step:"),
+        cmd(d.cli), home ? cmd("uv run lang-poc ui") : null),
+      h("div", {}, h("h4", {}, "With another model"), h("p", {}, "Any variable from .env.example works the same way:"), cmd(modelCmd)),
+      h("div", {}, h("h4", {}, "Tests"), h("p", {}, "Run offline with a scripted fake model, no Ollama needed:"), cmd(d.test)),
+      h("div", {}, h("h4", {}, "Change the code"), h("p", {}, h("code", {}, d.file)), h("p", {}, d.code))));
+}
+
+/* ---------- start ---------- */
+$("#temp").addEventListener("input", (e) => ($("#tempOut").textContent = e.target.value));
+document.addEventListener("click", (e) => { if (e.target.closest("[data-go=home]")) { e.preventDefault(); go("home"); } });
+window.addEventListener("hashchange", () => {
+  const v = location.hash.slice(1) || "home";
+  if (v !== state.view && (v === "home" || DEMOS.some((d) => d.id === v))) go(v);
+});
+
+fetch("/api/info").then((r) => r.json()).then((info) => {
+  state.info = info;
+  const sel = $("#model");
+  const models = info.models.length ? info.models : [info.model];
+  if (!models.includes(info.model)) models.unshift(info.model);
+  sel.replaceChildren(...models.map((m) => h("option", { value: m, selected: m === info.model }, m)));
+  const st = $("#status");
+  st.className = `status ${info.reachable ? "ok" : "down"}`;
+  st.textContent = info.reachable ? `${info.provider} connected` : `${info.provider} not reachable`;
+  go(state.view);
+}).catch(() => { $("#status").className = "status down"; $("#status").textContent = "Server stopped"; });
+
+const first = location.hash.slice(1);
+state.view = DEMOS.some((d) => d.id === first) ? first : "home";
+renderNav();
+state.view === "home" ? renderHome() : renderDemo(DEMOS.find((d) => d.id === state.view));
+</script>
+</body>
+</html>

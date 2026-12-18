@@ -97,7 +97,11 @@ then the edit is already done. The check above comes first.
   `build_agent(model)`, ...) plus a `run()` for the CLI. Tests call the builders with the
   scripted `FakeModel` from `tests/conftest.py`; no test may need a running model.
 - A new demo is one module in `src/lang_poc/demos/`, one entry in `DEMOS` (`cli.py`), one row in
-  the README table and at least one test.
+  the README table and at least one test. For the playground it also needs a runner in `RUNNERS`
+  (`src/lang_poc/web.py`, yields step events) and an entry in `DEMOS` in
+  `src/lang_poc/static/index.html` (copy, diagram, form fields, ideas). Node ids in the diagram
+  must match the graph's node names.
+- The playground is one static HTML file with no build step and no JS dependency; keep it that way.
 - Never `eval()` model output; tools validate their input (see `calculator`).
 
 ## Useful commands

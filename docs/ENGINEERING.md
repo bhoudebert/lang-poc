@@ -12,13 +12,19 @@ model from the environment.
 
 ```
 lang-poc <demo> -> demos/<module>.run() -> build_*(model) -> chain / graph -> llm.chat_model() -> Ollama | LiteLLM | ...
+lang-poc ui     -> web.py -> POST /api/run/<demo> -> RUNNERS[demo] -> same build_*(model) -> NDJSON events -> page
 ```
+
+The playground reuses the demo builders; `web.py` only turns each LangGraph `stream_mode="updates"` chunk (or
+each chain stage) into an event the page draws on its flowchart.
 
 ## Layout
 
 ```
 src/lang_poc/llm.py     model and embeddings factory (env-configured)
 src/lang_poc/cli.py     the demo registry and entry point
+src/lang_poc/web.py     the playground server: runs a demo, streams its steps as JSON lines
+src/lang_poc/static/    the playground page (one HTML file, no build)
 src/lang_poc/demos/     one module per demo
 tests/                  offline tests with a scripted fake model
 docs/       this page, the workflow (EVOLVING.md) and the decision records (adr/)

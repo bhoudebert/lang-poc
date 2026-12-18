@@ -16,22 +16,24 @@ class Movie(BaseModel):
     reason: str = Field(description="One sentence on why it fits the request")
 
 
+EXPLAIN_PROMPT = ChatPromptTemplate.from_messages(
+    [
+        ("system", "You explain things to a {audience} in at most three sentences."),
+        ("human", "Explain {topic}."),
+    ]
+)
+MOVIE_PROMPT = ChatPromptTemplate.from_messages([("human", "Recommend one movie: {request}")])
+
+
 def explain_chain(model: BaseChatModel):
     # `|` composes Runnables: the dict from invoke() fills the prompt, the model answers,
     # the parser turns the AIMessage into a plain string.
-    prompt = ChatPromptTemplate.from_messages(
-        [
-            ("system", "You explain things to a {audience} in at most three sentences."),
-            ("human", "Explain {topic}."),
-        ]
-    )
-    return prompt | model | StrOutputParser()
+    return EXPLAIN_PROMPT | model | StrOutputParser()
 
 
 def movie_chain(model: BaseChatModel):
     # with_structured_output asks the model for JSON matching the schema and returns a Movie.
-    prompt = ChatPromptTemplate.from_messages([("human", "Recommend one movie: {request}")])
-    return prompt | model.with_structured_output(Movie)
+    return MOVIE_PROMPT | model.with_structured_output(Movie)
 
 
 def run() -> None:

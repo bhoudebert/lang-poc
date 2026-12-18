@@ -14,20 +14,35 @@ from langchain_core.embeddings import Embeddings
 from langchain_core.language_models import BaseChatModel
 
 
-def chat_model(**kwargs) -> BaseChatModel:
-    provider = os.getenv("LLM_PROVIDER", "ollama")
+def provider() -> str:
+    return os.getenv("LLM_PROVIDER", "ollama")
+
+
+def default_model() -> str:
+    return os.getenv("LLM_MODEL", "qwen3:14b")
+
+
+def chat_model(
+    model: str | None = None,
+    *,
+    temperature: float | None = None,
+    reasoning: bool | None = None,
+    **kwargs,
+) -> BaseChatModel:
+    """Arguments left as None come from the environment (see .env.example)."""
     base_url = os.getenv("LLM_BASE_URL")
     if base_url:
         kwargs.setdefault("base_url", base_url)
-    if provider == "ollama":
+    if provider() == "ollama":
         # Thinking models (qwen3, deepseek-r1) otherwise spend minutes reasoning and can leak
         # <think> blocks into the answer. LLM_REASONING=true turns it back on.
-        kwargs.setdefault("reasoning", os.getenv("LLM_REASONING", "false").lower() == "true")
+        if reasoning is None:
+            reasoning = os.getenv("LLM_REASONING", "false").lower() == "true"
+        kwargs["reasoning"] = reasoning
+    if temperature is None:
+        temperature = float(os.getenv("LLM_TEMPERATURE", "0"))
     return init_chat_model(
-        os.getenv("LLM_MODEL", "qwen3:14b"),
-        model_provider=provider,
-        temperature=float(os.getenv("LLM_TEMPERATURE", "0")),
-        **kwargs,
+        model or default_model(), model_provider=provider(), temperature=temperature, **kwargs
     )
 
 
