@@ -1,0 +1,267 @@
+{
+  "skill": "project-foundation",
+  "version": "0.15.0",
+  "sourceSha": "5b81d2d372d5172317d0361f57db725e8abf666d",
+  "templatesHash": "6466945d27fa43217518f703b85603869ee65db4f066d690e4b2bc54b8d74f4f",
+  "generatedAt": "2026-12-18T12:50:01.638Z",
+  "modules": null,
+  "answers": {
+    "today": "2026-12-18",
+    "year": "2026",
+    "agent_opens_prs": true,
+    "skill_in_repo": true,
+    "release_please": true,
+    "no_attribution": true,
+    "nix": false,
+    "spec_driven": false,
+    "default_branch": "main",
+    "project_name": "Lang PoC",
+    "project_slug": "lang-poc",
+    "description": "Runnable demos of LangChain and LangGraph on a local Ollama model.",
+    "owner": "bhoudebert",
+    "repo": "lang-poc",
+    "maintainer_handle": "bhoudebert",
+    "profile": "python",
+    "codeql": true,
+    "setup_cmd": "uv sync",
+    "build_cmd": "uv build",
+    "lint_cmd": "uv run ruff check --extend-exclude=.agents,.claude .",
+    "format_cmd": "uv run ruff format --extend-exclude=.agents,.claude .",
+    "format_check_cmd": "uv run ruff format --check --extend-exclude=.agents,.claude .",
+    "test_cmd": "uv run pytest",
+    "quality_cmd": "uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest"
+  },
+  "preset": {
+    "source": "github:bhoudebert/my-foundation",
+    "commit": "ae6bad074735ab83dbb0328abff87ed27d251e11",
+    "data": {
+      "name": "my-foundation",
+      "version": "1.1.0",
+      "defaults": {
+        "agent_opens_prs": true,
+        "skill_in_repo": true,
+        "release_please": true,
+        "no_attribution": true,
+        "nix": false,
+        "spec_driven": false,
+        "default_branch": "main"
+      },
+      "instructions": "",
+      "templates": {},
+      "catalog": {
+        "mode": "replace",
+        "skills": {
+          "frontend-design": {
+            "source": "anthropics/skills",
+            "skill": "frontend-design",
+            "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "category": "Design",
+            "license": "Apache-2.0",
+            "tags": [
+              "html",
+              "css"
+            ],
+            "description": "Build a user interface from a design brief."
+          },
+          "react-best-practices": {
+            "source": "vercel-labs/agent-skills",
+            "skill": "vercel-react-best-practices",
+            "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+            "category": "Frontend",
+            "license": "MIT",
+            "tags": [
+              "react",
+              "next"
+            ],
+            "description": "Review React and Next.js rendering and loading performance."
+          },
+          "webapp-testing": {
+            "source": "anthropics/skills",
+            "skill": "webapp-testing",
+            "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "category": "Testing",
+            "license": "Apache-2.0",
+            "tags": [
+              "playwright"
+            ],
+            "description": "Exercise a local web application with Playwright."
+          },
+          "systematic-debugging": {
+            "source": "obra/superpowers",
+            "skill": "systematic-debugging",
+            "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+            "category": "Engineering",
+            "license": "MIT",
+            "tags": [
+              "debugging"
+            ],
+            "description": "Trace a failure to its cause before proposing a fix."
+          },
+          "test-driven-development": {
+            "source": "obra/superpowers",
+            "skill": "test-driven-development",
+            "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+            "category": "Engineering",
+            "license": "MIT",
+            "tags": [
+              "testing"
+            ],
+            "description": "Start with a failing test and verify the change that makes it pass."
+          },
+          "pdf": {
+            "source": "anthropics/skills",
+            "skill": "pdf",
+            "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "category": "Documents",
+            "license": "Apache-2.0",
+            "tags": [
+              "pdf"
+            ],
+            "description": "Read, combine and extract content from PDF files."
+          },
+          "ponytail": {
+            "source": "DietrichGebert/ponytail",
+            "skill": "ponytail",
+            "ref": "5cc61361772831d090f2f4c37129580d3be692ff",
+            "category": "Engineering",
+            "license": "MIT",
+            "tags": [
+              "simplicity"
+            ],
+            "description": "Prefer the smallest change that solves a task. Standalone instructions only."
+          },
+          "ui-ux-pro-max": {
+            "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+            "skill": "ui-ux-pro-max",
+            "ref": "dc798091282c826f85948d65968ac75492e62b9d",
+            "category": "Design",
+            "license": "MIT",
+            "tags": [
+              "ui"
+            ],
+            "description": "Search design patterns and build a design system. Its search scripts require Python 3."
+          },
+          "gdpr-compliant": {
+            "source": "github/awesome-copilot",
+            "skill": "gdpr-compliant",
+            "ref": "1db13942ffcb54ad2ebe87ce36d0683a898050e1",
+            "category": "Privacy",
+            "license": "MIT",
+            "tags": [
+              "gdpr"
+            ],
+            "description": "Review data handling and retention decisions. Engineering guidance only, without legal certification."
+          },
+          "verification-before-completion": {
+            "source": "obra/superpowers",
+            "skill": "verification-before-completion",
+            "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+            "category": "Engineering",
+            "license": "MIT",
+            "tags": [
+              "verification"
+            ],
+            "description": "Verify outcomes before reporting a change as complete."
+          }
+        }
+      },
+      "skills": {
+        "required": [
+          "systematic-debugging",
+          "verification-before-completion",
+          "ponytail"
+        ],
+        "recommended": [
+          "test-driven-development",
+          "gdpr-compliant",
+          "ui-ux-pro-max"
+        ]
+      }
+    }
+  },
+  "overrides": {
+    "project_name": "Lang PoC",
+    "project_slug": "lang-poc",
+    "description": "Runnable demos of LangChain and LangGraph on a local Ollama model.",
+    "owner": "bhoudebert",
+    "repo": "lang-poc",
+    "maintainer_handle": "bhoudebert",
+    "profile": "python",
+    "codeql": true,
+    "setup_cmd": "uv sync",
+    "build_cmd": "uv build",
+    "lint_cmd": "uv run ruff check --extend-exclude=.agents,.claude .",
+    "format_cmd": "uv run ruff format --extend-exclude=.agents,.claude .",
+    "format_check_cmd": "uv run ruff format --check --extend-exclude=.agents,.claude .",
+    "test_cmd": "uv run pytest",
+    "quality_cmd": "uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest"
+  },
+  "files": {
+    "AGENTS.md": "fc51b65522daec285c8b17255f2bd66a5d04e80676f495c1f2ef5114839b488f",
+    "CLAUDE.md": "3c2685678a392dba381b372c72e2fb833f5ec2a4a399f92af5fb96920cac4163",
+    "GEMINI.md": "40d8dd38f7aed2d7c61a781103af556de6d83adf5b02eb057cd2f778e3d24e9f",
+    ".github/copilot-instructions.md": "faa6f87770847efa99cf773c03d604f6b1bfcc7b3b69ff4fc54911bf536c27a1",
+    ".github/instructions/tests.instructions.md": "231824407ebbc5e5ffbeff60eb3215c13db82bd85b0aa287a4810fb51e18bc3d",
+    ".github/instructions/docs.instructions.md": "d63df7aa44b19c983934adfaac3d9275bf5b213b186aa4326c13381501d9472e",
+    "README.md": "1d202b4c73ed93e2586593eb12ef0f2e8c689ff6724f10fa72a56bcf3fa23b7a",
+    "CONTRIBUTING.md": "1ffe10d7210dc41742dce7820af49ee41c7549f4c78d0260ba788c859511251d",
+    "SECURITY.md": "c502c4bd65d24cacf784fc0a44204c9d5b8641174a04c879b68f1fbada155816",
+    "SUPPORT.md": "cf62a580a67f41b7df66241b23c1b6cd683254d2652cc424e95b9b3800c90599",
+    "CODE_OF_CONDUCT.md": "e1aad9e17bb91e420a7c29a0b8d739e8cd3de7236e5f83fab3514b50984191d7",
+    "LICENSE": "2c1888d702e7fdffbfe9d2c9610bc3547e3a0540fcb6bec04eb97b568e3a1522",
+    "ROADMAP.md": "d316f37d791f727c131050a3b82218165351a56ed53c95e9dfc41cba4d3ddd4c",
+    ".editorconfig": "def1344b4dbed3d60cb12415d31c46d8e8470b12c7aeef2b91e1d775b6b6f563",
+    ".python-version": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+    "docs/README.md": "21d4a3171581eae4b68590f6d0b494a8b5baeefaaaa98093fe5372b0f67f1721",
+    "docs/EVOLVING.md": "2c1052fefbe00ba55b9ca1ec90483386bfac1449ddd064d5c0104c7b13715253",
+    "docs/ENGINEERING.md": "cb2e17bc52735bb37714c116ef25c38debe6038eb9def4cd4a0978bb439e8a3e",
+    "docs/adr/README.md": "f2971564274d4661942f031b192b1b0696a5a5981dbf3f94341fd5fe0d70afe1",
+    "docs/adr/template.md": "09063e20c30d5f858d63147e755000de59dda5fcc42348553c400a90f6933a0b",
+    "docs/adr/0001-record-architecture-decisions.md": "0100e1b79d157c23f5d5560c78a871afd18b2225c32c9b65e3d52dffce93a13c",
+    "docs/adr/0002-conventional-commits-and-automated-releases.md": "7a257e4c75fc40205e9745833fe4743491a353a7f90f10ebd6e23d8d1ea826cd",
+    "docs/adr/0003-one-agent-instruction-file.md": "6b97fe75564a9b98e280ae07c87b5a81b0163ac9d65bd606a2f3d83b8bdf60de",
+    ".github/pull_request_template.md": "e94b1253ea7ba28d6a5805be106d0ac3ee87c62b19890c697e59d6e1512a5c9e",
+    ".github/ISSUE_TEMPLATE/bug_report.md": "ee8cc390b008bc028f4d236b497481ed201aaf7c5188515c07c13d38943f812e",
+    ".github/ISSUE_TEMPLATE/feature_request.md": "3bf49d5e130a55a9459c5f5e5b88507a14eaef1ca60491e09413b268fc8d0a82",
+    ".github/ISSUE_TEMPLATE/config.yml": "293e7891373fe2dee4a65e08d0975eecb5f3a55addba61f4beb86e052c7a07a0",
+    ".github/CODEOWNERS": "a540a276d1fa831fdd2968375ee026b0af3ce986e4bf2fcb87aca9e2d4086e95",
+    ".github/dependabot.yml": "ea4468dbb917a581a4646ab5096ed3d83d1396ad93c75b32920c41d7209353b9",
+    ".github/workflows/ci.yml": "185dfdd28ac433d15a08ac6e299be303bc2026713f1be008c9eb6addb1f40941",
+    ".github/workflows/pr-title.yml": "ec88dd862a49722a785d5f6dc1782a815e3724335ff22a55ff140cc6b4893b62",
+    ".github/workflows/codeql.yml": "84b9f1c55865250fda3fe6ad0520b9b47f578280c206b03577df2229b64d3b8c",
+    ".github/workflows/release.yml": "c89e0634b409b38ef206d176e9cd0d6f13a76a446bea803fdd88430080ee09c0",
+    "release-please-config.json": "3e7894d44b8ab568637666d1610a713be1ed7bb958d3962dd9755543f992f7aa",
+    ".release-please-manifest.json": "b9c66e0126774ab9fa34536f15972438356e7035724a2c0f0ca3b125967e6399",
+    ".githooks/commit-msg": "f887ab326e4b43a248eb9884e9aa14116760f719a4f89d2d22e88737a3b2d0bc",
+    ".githooks/pre-commit": "3b3e701378ae3b285403b7549b821bb063bf3a9610f1b9e0e75101c11feffb11",
+    ".githooks/pre-push": "0385083f73f3cf3a50b0be83ef10a40a3d4bc7321796fc5d79ef8ec1d43d2312",
+    "scripts/conventional-commit-check.sh": "c9880cae48ca3e35c63c0a84925e2eb83f8eae14467dc3fe18a60833cc76af5d",
+    "scripts/check-commit-messages.sh": "da1882b86c8c8ee457a23c81384de2e1e5d6def23796d5be54aa7f717ad6123b",
+    "scripts/setup-hooks.sh": "cd17a4761b334378e046aceca36c53ba40cce51eb7ccf9b317890310cb8305f3"
+  },
+  "markdownBases": {
+    "AGENTS.md": "# Working in this repository\n\nRead this before changing anything. It applies to people and to coding agents\n(Claude Code, Codex, Gemini CLI, GitHub Copilot, others) alike: this file is the\nsingle source of the rules, and `CLAUDE.md`, `GEMINI.md` and\n`.github/copilot-instructions.md` only point here.\n\n## What this is\n\nLang PoC: Runnable demos of LangChain and LangGraph on a local Ollama model.\n\n`README.md` explains the product, `CONTRIBUTING.md` how to contribute,\n`docs/ENGINEERING.md` how it is built, `docs/EVOLVING.md` the path every change\nfollows from idea to release, and `docs/adr/` why it is shaped this way.\n\n## Rules\n\n1. **Branch, then pull request.** Never commit to `main`. Branch names:\n   `feat/...`, `fix/...`, `docs/...`, `build/...`, `ci/...`, `chore/...`.\n2. **Conventional Commits, strictly.** `<type>(<scope>): <subject>` with the\n   types `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`,\n   `chore`, `style`, `revert`; kebab-case scope; imperative subject; header at\n   most 100 characters, body lines at most 120; one concern per commit. The\n   commit-msg hook and CI reject anything else (`CONTRIBUTING.md`, \"Commits\").\n3. **Decide before coding when the shape of the system changes.** A new\n   dependency, data store, service, or a rule that cuts across features gets a\n   decision record in `docs/adr/` (read the existing ones first).\n4. **Tests with the code.** Deterministic logic gets unit tests; tests never call\n   a paid or external service for real.\n5. **Quality gate before pushing:** `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest` must pass.\n6. **Docs with the change.** Use Diátaxis locally. Guide beginners through a working example in a tutorial,\n   solve a specific task in a how-to guide, list exact facts in reference and explain trade-offs in explanation.\n   Link affected pages from `docs/README.md`.\n   The README when the overview changes,\n   `docs/ENGINEERING.md` when the architecture changes, `ROADMAP.md` when an\n   idea is done or added, a decision record in `docs/adr/` for a significant\n   architectural choice (a record is superseded, never rewritten).\n7. **Pull request** with the template: summary, decision and spec, what was\n   verified, what was not. The maintainer reviews and merges.\n8. **No attribution trailers** or generated-by footers in commits, pull request\n   descriptions or comments.\n\n## Starting and delivering a change\n\nBefore the first edit of any task, **including running a tool that writes files** (a generator, a formatter, an upgrade\ncommand), look at where you are:\n\n1. Run `git branch --show-current`.\n2. **On `main`**: do not edit there. Update it (`git pull --ff-only`), create a branch from it named\n   `<type>/<short-topic>` (`feat/`, `fix/`, `docs/`, `chore/`, ...), tell the user its name, and go on. Do not ask first:\n   starting a branch is part of the task. Uncommitted changes you find come along to the new branch; say so.\n3. **On another branch**: ask once, \"You are on `<branch>`: is this the right place for this change, or should I start a new\n   branch from `main`?\", and keep the answer for the whole task. Do not ask when the user already said where to\n   work, or when the change plainly continues the pull request of this branch.\n\nWhen the work is done and the gate passes: commit (one concern per commit), push **the branch**, never `main`, open the pull\nrequest with the template (`gh pr create`), report its URL, and stop. Never merge it.\n**Stage only the files of your task**: `git add <paths>`, never `git add -A` or `git commit -a`. Anything else in the working\ntree is not yours: leave it, and mention it to the user.\nKeep the `project-foundation` skill in this repository (`.agents/skills/`, `.claude/skills/`, `skills-lock.json`), so\nevery contributor and agent has the same rules and tools. `npx skills update` changes those files: that is a change of its own,\non its own branch (`chore/update-project-foundation`) and pull request, never mixed into another one.\n\nGit refuses a commit on `main` and a push to it (`ALLOW_DEFAULT_BRANCH=1` for the rare exception), but that is a backstop: by\nthen the edit is already done. The check above comes first.\n\n## How an agent works here\n\n- **Smallest change that solves the request.** Do not refactor, rename or\n  \"improve\" what was not asked. Say what you noticed and let the owner decide.\n- **Verify, then claim.** Run the gate and the relevant tests; report what\n  passed, what failed and what you did not run, with the output. Never write\n  \"done\" for something unverified.\n- **Ask before anything hard to reverse or visible to others**: pushing to\n  `main`, force-pushing, merging, deleting, publishing, spending money, changing\n  settings. Pushing your own branch and opening its pull request is part of the\n  task (see above), not something to ask about. Approval for one action is not\n  approval for the next.\n- **Secrets stay secret.** Never read, print, log or commit `.env`, keys or\n  tokens. Tests run without real credentials.\n- **Hooks and CI are the rules, not obstacles.** Never skip a hook\n  (`--no-verify`) or weaken a check to get green; fix the cause, or say why a\n  rule should change and propose that in its own pull request.\n- **Do not merge your own pull request**, and do not rewrite shared history.\n- **Leave a trail.** When a choice was non-obvious, put the reason in the\n  commit body or a decision record, not only in a chat.\n\n## Code conventions\n\n<!-- Fill in the conventions that are not obvious from the code: layering, error handling,\n     naming, where things live, what must never be done. Keep it to what a newcomer would get wrong. -->\n\n- Language and tools: Python. Code under `src/`, tests under `tests/`.\n\n## Useful commands\n\n```\nuv sync      # set up the project\nuv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest    # the gate\nuv run pytest       # tests only\nuv run ruff check --extend-exclude=.agents,.claude .       # lint\nuv run ruff format --extend-exclude=.agents,.claude .     # format\nsh scripts/setup-hooks.sh   # install the git hooks (once per clone)\n```\n",
+    "CLAUDE.md": "@AGENTS.md\n\n<!-- Claude Code only. Everything shared lives in AGENTS.md; add here only what concerns Claude Code\n     itself (slash commands, hooks, MCP servers of this project). -->\n",
+    "GEMINI.md": "@./AGENTS.md\n\n<!-- Gemini CLI only. Everything shared lives in AGENTS.md; add here only what concerns Gemini CLI itself. -->\n",
+    ".github/copilot-instructions.md": "# Copilot instructions for Lang PoC\n\nThe full rules are in `AGENTS.md` (read it). This is the short form, for tools that\nread only this file, such as code review; it must stay under about 4,000 characters.\n\n- Stack: Python. Code in `src/`, tests in `tests/`. Gate: `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest`.\n- Never commit to `main`. Before the first edit run `git branch --show-current`: on `main`, create a branch (`feat/`, `fix/`, `docs/`, `chore/`) first without asking; on another branch, ask once if it is the right place. Then commit, push the branch, open a pull request, never merge it.\n- Commits and pull request titles follow Conventional Commits: `type(scope): subject`, types `feat fix perf refactor docs test build ci chore style revert`, imperative subject, header at most 100 characters, one concern per commit.\n- A significant architectural choice gets a decision record in `docs/adr/`; read the existing records before changing what they cover.\n- Stage only the files of your task (`git add <paths>`), never `git add -A` or `git commit -a`.\n- Tests go with the code; they never call a paid or external service for real.\n- Update the docs the change makes stale (see `docs/README.md`, README, `docs/ENGINEERING.md`, `ROADMAP.md`).\n- Do not read, print or commit secrets or `.env`. Do not skip hooks or weaken checks.\n- Review: flag a behaviour change with no test or spec, a skipped check, a secret, an unrelated refactor, a missing decision record for an architectural choice.\n- No attribution trailers or generated-by footers in commits or pull request text.\n- Say what was verified and what was not.\n",
+    ".github/instructions/tests.instructions.md": "---\napplyTo: \"tests/**,**/test_*.py,**/*_test.py\"\n---\n\n# Tests\n\n- One behaviour per test, named after the behaviour (\"rejects a duplicate ride\"), not the function.\n- Deterministic: no clock, network, randomness or ordering assumptions without a fake.\n- Never call a paid or external service for real; use the fakes in the test helpers.\n- A bug fix starts with a test that fails for the right reason.\n- A test that needed a new expected value is a sign that behaviour changed: check the spec or decision record.\n",
+    ".github/instructions/docs.instructions.md": "---\napplyTo: \"docs/**,*.md\"\n---\n\n# Documentation\n\n- Write for someone who has not seen the change: what it is for, how to use it, its limits.\n- A decision record (`docs/adr/`) states the context, the decision, the consequences and the alternatives that lost; an accepted record is superseded, never rewritten.\n- Keep `AGENTS.md` the single source of the working rules; `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` only point to it.\n- No invented figures: a number in the docs comes from the code or a measurement, with its source.\n",
+    "README.md": "# Lang PoC\n\nRunnable demos of LangChain and LangGraph on a local Ollama model.\n\n## Status\n\n<!-- Experimental, beta, stable? What works, what does not yet. -->\n\n## Getting started\n\n```bash\nuv sync\nuv run pytest\n```\n<!-- A minimal example of use, with its real output. -->\n\n## Documentation\n\n- [Documentation by task](docs/README.md)\n- [Contributing](CONTRIBUTING.md): the workflow from idea to release, commits, checks.\n- [Engineering](docs/ENGINEERING.md): how it is built.\n- [How it evolves](docs/EVOLVING.md): the path every change follows.\n- [Decision records](docs/adr/README.md): why it is shaped this way.\n- [Roadmap](ROADMAP.md)\n- [Security](SECURITY.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md)\n\n## Working with coding agents\n\n`AGENTS.md` is the single source of the rules for Claude Code, Codex, Gemini CLI, GitHub Copilot and other agents;\n`CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` point to it.\n\n## Licence\n\nMIT, see [LICENSE](LICENSE).\n",
+    "CONTRIBUTING.md": "# Contributing\n\nThank you for helping with Lang PoC. This page is the map: how a change\ngoes from a need to a release, what is checked and where, and what a commit\nlooks like. People and coding agents follow the same path (`AGENTS.md` holds the\nshort rules for agents).\n\nEveryone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).\n\n## What helps most\n\n<!-- List, in order, the contributions that help most: bug reports with a reproduction,\n     docs, tests, a good first issue, data, translations... -->\n\n1. A bug report with the steps to reproduce it (use the issue template).\n2. A fix or a feature that follows the path below.\n3. Documentation and examples.\n\n## Setup\n\n```bash\nuv sync\nsh scripts/setup-hooks.sh   # once per clone: the git hooks\nuv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest             # the gate: it must pass before you push\n```\n\n## Workflow\n\nThe path every change follows, from the need to the release. `docs/EVOLVING.md`\nexplains each step; this page is the map.\n\n```mermaid\nflowchart TD\n  need[\"A need: a bug, an idea, a request\"] --> adr{\"An architectural choice?<br/>a dependency, a data store, a service,<br/>a rule that cuts across features\"}\n  adr -- yes --> adrdoc[\"Decision record: docs/adr/NNNN-...<br/>from template.md, with the alternatives that lost\"]\n  adr -- no --> beh\n  adrdoc --> code[\"Code and tests\"]\n  code --> docs[\"Docs: README, ENGINEERING, ROADMAP\"]\n  docs --> commit[\"git commit<br/>commit-msg hook: Conventional Commits\"]\n  commit --> quality[\"uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest\"]\n  quality --> push[\"git push<br/>pre-push hook: quality gate\"]\n  push --> pr[\"Pull request: the template,<br/>a title in Conventional Commit form\"]\n  pr --> ci{\"Required checks on main\"}\n  ci -- red --> code\n  ci -- green --> review[\"Maintainer review\"]\n  review --> merge[\"Squash merge\"]\n  merge --> release[\"release-please opens a release pull request:<br/>the version, the changelog, the tag\"]\n```\n\n### What do I do for my change?\n\n| Your change                                                  | Do                                                                              |\n| ------------------------------------------------------------ | ------------------------------------------------------------------------------- |\n| An architectural choice                                      | A decision record in `docs/adr/`, committed first.                              |\n| A bug fix                                                    | A test that fails first, then the fix.                                          |\n| Docs only                                                    | Nothing more to do.                                                             |\n\n### What is checked, where, and can it be skipped\n\n| When         | What runs                                                                | Skippable?                                              |\n| ------------ | ------------------------------------------------------------------------ | ------------------------------------------------------- |\n| `git commit` | commit-msg: Conventional Commits. | `--no-verify`, or no hooks installed yet                |\n| `git push`   | pre-push: `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest`. | `--no-verify`, `SKIP_PRE_PUSH=1`, or no hooks installed |\n| Pull request | CI: the quality gate, the PR title, CodeQL. | **No.** Required checks on `main`; only an administrator can merge past them. |\n| Merge        | GitHub merges when the required checks are green. A person reads the pull request. | Administrators                                |\n\nA git hook is a convenience on one machine: it can be skipped, and a fresh clone has none until\n`sh scripts/setup-hooks.sh`. The pull-request checks cannot be skipped, so they are the rule.\n\n### In steps\n\n1. Branch from `main`: `feat/...`, `fix/...`, `docs/...`, `chore/...`.\n2. Decide as the chart shows: a decision record, or a reason for none.\n3. Code with tests. Never let a test reach a paid or external service for real.\n4. `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest` must pass.\n5. Commit with Conventional Commits, one concern per commit, in the order of the chart.\n6. Open a pull request with the template filled in: the decision and spec, what was verified, what was not. The **PR\n   title follows the commit convention too**: a squash merge turns it into the commit on `main`, which release\n   automation reads.\n\n## Commits\n\nConventional Commits, enforced by the commit-msg hook and in CI:\n\n```\n<type>(<scope>): <subject>\n\n<body: what and why, wrapped at 120 columns, optional>\n\n<footer: BREAKING CHANGE: ..., Refs #12, optional>\n```\n\n### Types\n\n| Type       | Use for                                          | Release effect                 |\n| ---------- | ------------------------------------------------ | ------------------------------ |\n| `feat`     | A capability users did not have before           | minor version                  |\n| `fix`      | Wrong behaviour corrected                        | patch version                  |\n| `perf`     | Same behaviour, faster or cheaper                | patch version                  |\n| `refactor` | Code change with no behaviour change             | none                           |\n| `docs`     | README, docs, decision records, comments         | none (listed in the changelog) |\n| `test`     | Tests only                                       | none                           |\n| `build`    | Dependencies, tooling, build scripts             | none (listed in the changelog) |\n| `ci`       | CI workflows, Dependabot, release automation     | none                           |\n| `chore`    | Housekeeping that fits nowhere else              | none                           |\n| `style`    | Formatting, no logic change                      | none                           |\n| `revert`   | Reverts a previous commit; the subject names it  | depends on what is reverted    |\n\nA breaking change adds `!` after the scope, `feat(api)!: ...`, and a `BREAKING CHANGE:` footer explaining the migration.\n\n### Scopes\n\nLower-case, kebab-case, the area touched, for example: api, cli, core, docs, deps, release. A scope is optional for changes that span the\nproject (`docs: ...`, `build: ...`).\n\n### Subject and body\n\n- Imperative, present tense: \"add\", \"fix\", \"remove\", not \"added\" or \"adds\".\n- No trailing period, at most 100 characters for the whole header.\n- A body when the why is not obvious from the diff: what changed, why, what was verified. Reference issues in the footer:\n  `Refs #12`, `Closes #12`.\n- One concern per commit. A pull request with a feature, its tests and its docs is three commits, or one `feat` commit\n  when they are inseparable.\n\n### Examples\n\n```\nfeat(api): accept a time zone on every request\nfix(parser): reject a negative length instead of wrapping\nperf(index): skip unchanged files on reload\nrefactor(core): share the validation between the CLI and the server\ndocs(adr): record why the cache is a single file\ntest(parser): cover the empty input\nbuild(deps): bump the HTTP client\nci: run the tests on two runtime versions\nchore: remove scratch exports\nrevert: \"feat(api): accept a time zone on every request\"\n```\nNo attribution trailers or generated-by footers in commits or pull requests.\n\n## Licence of contributions\n\nContributions are accepted under the project's MIT licence; by opening a pull request you agree to it.\n\n## Releases\n\nRelease automation (release-please) opens and maintains a release pull request on `main` with the changelog and the\nversion bump. Merging it tags the release and publishes the release notes.\n\n## Code conventions\n\n<!-- Keep in step with AGENTS.md: the conventions a newcomer would get wrong. -->\n",
+    "SECURITY.md": "# Security\n\n## Secrets\n\nKeys and tokens live in environment variables or an untracked `.env`, never in the repository. `.env` is git-ignored;\ncommit an `.env.example` with the names and no values. If a secret is ever committed, treat it as leaked: revoke it, then\nremove it from the history.\n\n## What this project reaches\n\n<!-- List the external services, files and ports the software touches, so a reviewer can judge the attack surface. -->\n\n## Reporting a vulnerability\n\nOpen a private security advisory on the repository (Security tab, \"Report a vulnerability\"), or contact the maintainer\ndirectly. Please do not open a public issue for a vulnerability. Expect an answer within a few days.\n\n## Supported versions\n\nThe latest release receives fixes.\n",
+    "SUPPORT.md": "# Support\n\n- **Something broken**: open a bug report with the issue template. Include the version, the command or request, what you\n  expected and what happened.\n- **An idea**: open a feature request, or check `ROADMAP.md` first; it may be listed.\n- **A question on usage**: GitHub Discussions if enabled, otherwise an issue with the `question` label.\n- **A security concern**: see `SECURITY.md`; do not open a public issue.\n\nAnswers can take a few days.\n",
+    "CODE_OF_CONDUCT.md": "# Code of Conduct\n\nThis project follows the Contributor Covenant, version 2.1.\n\n## Our pledge\n\nWe as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for\neveryone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity\nand expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion,\nor sexual identity and orientation.\n\n## Our standards\n\nExamples of behaviour that contributes to a positive environment: showing empathy and kindness, respecting differing\nopinions and experiences, giving and accepting constructive feedback, taking responsibility for mistakes, focusing on\nwhat is best for the community.\n\nExamples of unacceptable behaviour: sexualised language or imagery, trolling, insulting or derogatory comments, personal\nor political attacks, harassment in public or private, publishing others' private information without permission, other\nconduct which could reasonably be considered inappropriate in a professional setting.\n\n## Enforcement\n\nInstances of abusive, harassing, or otherwise unacceptable behaviour may be reported to the maintainer\n(bhoudebert) through a private message on GitHub. All complaints will be reviewed and investigated promptly and\nfairly. The maintainer will respect the privacy and security of the reporter.\n\nConsequences follow the Contributor Covenant's enforcement guidelines: correction, warning, temporary ban, permanent ban,\nin proportion to the behaviour.\n\n## Attribution\n\nAdapted from the Contributor Covenant, version 2.1, available at\nhttps://www.contributor-covenant.org/version/2/1/code_of_conduct.html\n",
+    "ROADMAP.md": "# Roadmap\n\nIdeas, not promises. When an idea is done, remove it and record what was learnt; when one is added, say who it is for and\nwhen it would be used. An idea that cannot be described in those terms is not ready to build.\n\n## Next\n\n- <!-- the next thing, and who it is for -->\n\n## Later\n\n- <!-- ideas worth keeping -->\n\n## Not now\n\n- <!-- ideas considered and set aside, with the reason, so they are not re-proposed blindly -->\n",
+    "docs/README.md": "# Lang PoC documentation\n\nRunnable demos of LangChain and LangGraph on a local Ollama model.\n\n## Tutorials\n\n[Get started](../README.md#getting-started). Follow the setup steps and run the project checks.\n<!-- Add a first product exercise with sample input, a visible result and a way to start over. -->\n\n## How-to guides\n\n[Take a change from idea to release](EVOLVING.md).\n[Set up the development environment](../CONTRIBUTING.md#setup).\n\n## Reference\n\n[Check the contribution rules](../CONTRIBUTING.md).\n[Commit format](../CONTRIBUTING.md#commits).\nThe configured [quality gate](ENGINEERING.md#quality-gate) is `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest`.\n\n## Explanation\n\n[Explore the architecture](ENGINEERING.md) and [the decisions behind it](adr/README.md).\n[Why agents share one instruction file](adr/0003-one-agent-instruction-file.md).\n\n<!-- Diátaxis. Keep one main purpose per page and link related material. -->\n",
+    "docs/EVOLVING.md": "# How Lang PoC evolves\n\nEvery change goes through the same path, whoever makes it, a person or a coding agent. The path exists so that each change\nis designed before it is coded, and explained before it is released.\n\n```\nidea ─▶ decision ─▶ code + tests ─▶ docs ─▶ PR ─▶ release\n        (ADR)                                   (review) (automatic)\n```\n\n## 1. Idea\n\nIdeas live in `ROADMAP.md` or an issue. Before building, talk it through: who is it for, when is it used, what does the\nuser do, what does the system do. A feature that cannot be described in those terms is not ready.\n\n## 2. Decision: an ADR when the shape of the system changes\n\nA new data store, a new execution path, a new dependency or service, a rule that cuts across features, a choice between real\nalternatives: write a record in `docs/adr/` from `template.md`, with the alternatives that lost. Small changes inside an\nexisting shape need no record. Read the existing records before changing what they cover; an accepted record is\nsuperseded by a new one, never rewritten.\n\n## 3. Code and tests\n\n- **One implementation, every entry point.** Logic lives in plain modules; command lines, servers and agents are thin entry\n  points over it.\n- **Rules in code.** Anything that must always hold is enforced in the code, never only in a prompt or a document.\n- **Tests with the code.** Deterministic logic gets unit tests. Tests never call a paid or external service for real.\n  `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest` must pass.\n- **Verify for real** where it matters, and say what was and was not verified.\n\n## 4. Docs\n\nThe README when the overview changes; `docs/ENGINEERING.md` when the architecture changes; `AGENTS.md` or\n`CONTRIBUTING.md` when the way of working changes; `ROADMAP.md`: remove what is done, add what was learnt.\n\n## 5. Pull request\n\nConventional Commits, one concern per commit, in the order of this path (`docs(adr)`, `feat`, `test`,\n`docs`). The pull request title is a Conventional Commit too: it becomes the commit on `main`. The template's checklist\nmirrors this document. The maintainer reviews and merges.\n\n## 6. Release\n\nNothing to do by hand. release-please turns `feat` and `fix` commits on `main` into a release pull request with the version\nand the changelog; merging it tags the release and publishes the notes.\n",
+    "docs/ENGINEERING.md": "# Engineering\n\nHow Lang PoC is built. Keep this page true: update it in the same pull request as an architectural change.\n\n## Overview\n\nRunnable demos of LangChain and LangGraph on a local Ollama model.\n\nPython\n<!-- One paragraph and one diagram: what the parts are and how a request flows through them. -->\n\n## Layout\n\n```\nsrc/    the code\ntests/   the tests\ndocs/       this page, the workflow (EVOLVING.md) and the decision records (adr/)\n```\n\n## Key decisions\n\nThe reasons live in [`docs/adr/`](adr/README.md). The ones that shape everything else:\n\n- [0001](adr/0001-record-architecture-decisions.md) Record architecture decisions\n- [0002](adr/0002-conventional-commits-and-automated-releases.md) Conventional Commits and automated releases\n- [0003](adr/0003-one-agent-instruction-file.md) One agent instruction file for every agent\n\n## Rules the code enforces\n\n<!-- The rules that must always hold, and where each is enforced. A rule enforced only in a prompt or a document is a wish. -->\n\n## Quality gate\n\nRun `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest` from the repository root to check your changes.\nCheck branch protection on `main` before relying on required checks.\n\n## External services\n\n<!-- Each service the software calls, how it is rate-limited, cached and what happens when it fails. -->\n",
+    "docs/adr/README.md": "# Architecture decision records\n\nWhy the system is shaped the way it is. New records use\n`template.md` and the next free number; an accepted record is superseded, not rewritten.\n\n| #                                                                | Decision                                                  | Status   |\n| ---------------------------------------------------------------- | --------------------------------------------------------- | -------- |\n| [0001](0001-record-architecture-decisions.md)                    | Record architecture decisions                             | accepted |\n| [0002](0002-conventional-commits-and-automated-releases.md)      | Conventional Commits, squash merges, automated releases   | accepted |\n| [0003](0003-one-agent-instruction-file.md)                       | One agent instruction file for every agent                | accepted |\n",
+    "docs/adr/template.md": "# NNNN. Title in the imperative\n\n- Status: proposed | accepted | superseded by NNNN\n- Date: YYYY-MM-DD\n\n## Context\n\nWhat forces are at play: the problem, the constraints, what was observed.\n\n## Decision\n\nWhat we do, stated plainly.\n\n## Consequences\n\nWhat becomes easier, what becomes harder, what we accept.\n\n## Alternatives considered\n\nWhat else was on the table and why it lost.\n",
+    "docs/adr/0001-record-architecture-decisions.md": "# 0001. Record architecture decisions\n\n- Status: accepted\n- Date: 2026-12-18\n\n## Context\n\nProjects grow through many small choices. The reasons live in pull requests and conversations, which are hard to find later,\nand a coding agent has no memory of them at all.\n\n## Decision\n\nSignificant choices are recorded as short decision records in `docs/adr/`, numbered, using `template.md`. A record is never\nrewritten after acceptance; a later record supersedes it. Records explain why the system is shaped the way it is.\n\n## Consequences\n\nNewcomers and agents can read why before changing what. Writing a record costs a few minutes per significant change.\n\n## Alternatives considered\n\nRelying on commit messages and pull request descriptions: too scattered. Putting rationale into the documentation of the\ncode: mixes \"what\" with \"why\" and bloats it.\n",
+    "docs/adr/0002-conventional-commits-and-automated-releases.md": "# 0002. Conventional Commits, squash merges, automated releases\n\n- Status: accepted\n- Date: 2026-12-18\n\n## Context\n\nChanges arrive through pull requests from people and coding agents. Versions and changelogs should follow from the\nhistory without manual work.\n\n## Decision\n\nCommit messages and pull request titles follow Conventional Commits with a fixed type list, enforced by a commit-msg hook,\na script in CI and a pull request title check. Pull requests are squash-merged, so the title becomes the commit on\n`main`. release-please reads `main` and maintains a release pull request with the version bump and the\nchangelog; merging it tags the release. `main` is protected: a pull request and green required checks, linear history, no force\npush.\n\n## Consequences\n\nA release costs one merge. A non-conventional title or message is rejected early. Contributors must learn the convention;\n`CONTRIBUTING.md` and `AGENTS.md` document it. The hooks are tool-neutral shell scripts, so they behave the same for every\ncoding agent and editor.\n\n## Alternatives considered\n\nManual tagging and changelog: forgotten in practice. Merge commits: noisier history, and release automation reads branch\ncommits inconsistently. A commit linter that needs a language runtime: not available in every stack of the repository.\n",
+    "docs/adr/0003-one-agent-instruction-file.md": "# 0003. One agent instruction file for every agent\n\n- Status: accepted\n- Date: 2026-12-18\n\n## Context\n\nCoding agents read different files: Codex and GitHub Copilot's agents read `AGENTS.md`, Claude Code reads `CLAUDE.md`,\nGemini CLI reads `GEMINI.md`, and Copilot's code review and chat read `.github/copilot-instructions.md`. Four copies of the\nrules drift apart, and an agent that follows a stale copy breaks the workflow.\n\n## Decision\n\n`AGENTS.md` is the single source of the working rules. `CLAUDE.md` imports it (`@AGENTS.md`), `GEMINI.md` imports it\n(`@./AGENTS.md`), and `.github/copilot-instructions.md` is a short digest that points to it, because Copilot does not\nexpand file references. Anything specific to one tool goes below the import in that tool's file. The rules that must hold are\nenforced by git hooks and CI, which no agent can opt out of, never by an agent-specific setting alone.\n\n## Consequences\n\nOne place to edit. A rule change touches `AGENTS.md` and, when it is one of the short rules, the Copilot digest. Keep\n`AGENTS.md` small (Codex stops reading project instructions at 32 KiB by default) and keep the Copilot file under about\n4,000 characters (code review reads only the start).\n\n## Alternatives considered\n\nSymlinks between the files: break on Windows and in some archives. Copies kept in sync by hand: drift. A generator: more\nmachinery than one import line per tool.\n",
+    ".github/pull_request_template.md": "<!-- Title: Conventional Commits, e.g. \"feat(api): accept a time zone\". The title becomes the commit on main. -->\n<!-- The path every change follows: docs/EVOLVING.md -->\n\n## Summary\n\n<!-- What changes and why, in a few lines. -->\n\n## Decision\n\n<!-- ADR added, or \"none needed\" (docs/adr/). -->\n\n## Verified\n\n<!-- What was run: uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest, a real run of the feature. State what was NOT verified. -->\n\n## Checklist (docs/EVOLVING.md)\n\n- [ ] ADR when the shape of the system changes\n- [ ] Tests with the code; `uv run ruff check --extend-exclude=.agents,.claude . && uv run ruff format --check --extend-exclude=.agents,.claude . && uv run pytest` passes\n- [ ] Affected tutorials, how-to guides, reference and explanation updated (README, `docs/ENGINEERING.md`, roadmap) where the change makes them stale\n- [ ] Commits and PR title follow Conventional Commits\n",
+    ".github/ISSUE_TEMPLATE/bug_report.md": "---\nname: Bug report\nabout: Something behaves wrongly\nlabels: bug\n---\n\n## What happened\n\n## What was expected\n\n## How to reproduce\n\n- Version:\n- Command or request:\n- Output or log (no secrets):\n\n## Environment\n\n- OS:\n- Python version:\n",
+    ".github/ISSUE_TEMPLATE/feature_request.md": "---\nname: Feature request\nabout: An idea for Lang PoC\nlabels: enhancement\n---\n\n## The need, as a user\n\nWho is it for, when do they need it, what do they do today instead?\n\n## Proposed behaviour\n\n"
+  }
+}
